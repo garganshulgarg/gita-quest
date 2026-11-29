@@ -4,7 +4,7 @@ import { createPlayer } from './player.js';
 import { wait, voiceParts } from './narrator.js';
 import { say } from './i18n.js';
 import { picture, card, meters } from './widgets.js';
-import { worldCard } from './home.js';
+import { worldCard, titled } from './home.js';
 import { breatheScreen, catchScreen } from './minigames.js';
 import { EPISODES } from './episodes/index.js';
 
@@ -163,7 +163,7 @@ export const SCREENS = {
     const alreadyTried = missions.includes(episode.id);
     return [
       el('p', { class: 'banner reward' }, `${episode.power.emoji} ${say('newPower', lang)}: ${episode.power.name[lang]}`),
-      card(el('h2', {}, `🎯 ${say('missionTitle', lang)}`),
+      card(el('h2', {}, `🎯 ${titled(ctx, 'missionTitle', 'missionTitleNamed')}`),
         el('p', { class: 'meaning' }, episode.mission[lang]),
         button(say(alreadyTried ? 'toMap' : 'willTry', lang),
           () => { ctx.store.promise(episode.id); ctx.goHome(); })),

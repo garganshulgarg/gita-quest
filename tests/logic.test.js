@@ -6,6 +6,7 @@ import { createPlayer } from '../src/player.js';
 import { createNarrator, pickVoice, voiceParts, VOICES } from '../src/narrator.js';
 import { earnedBlocks, createRound, BLUEPRINT } from '../src/game.js';
 import { EPISODES } from '../src/episodes/index.js';
+import { cleanName, personalise, MAX_NAME } from '../src/profile.js';
 
 const run = (flow, ...events) => events.reduce(advance, flow);
 
@@ -170,4 +171,42 @@ test('each part is spoken with its own pitch', () => {
   const narrator = createNarrator({ speechSynthesis: synth, SpeechSynthesisUtterance: Utterance, setTimeout: () => 0, clearTimeout() {} });
   narrator.speak(voiceParts('Maa smiles. “Thank you.”', 'maa'), 'en');
   assert.deepEqual(spoken.map((u) => u.pitch), [VOICES.narrator.pitch, VOICES.maa.pitch]);
+});
+
+// The names below are made up; real children's names do not belong in this repository.
+const player = { name: 'Dev', nameHi: 'देव', hero: true };
+const allText = (value) => (typeof value === 'string' ? value : Object.values(value ?? {}).map(allText).join(' '));
+
+test('the hero takes the player’s name everywhere, in both languages', () => {
+  for (const episode of EPISODES) {
+    const before = JSON.stringify(episode);
+    const mine = personalise(episode, player);
+    const text = allText(mine);
+    assert.doesNotMatch(text, /\bAarav\b|आरव|\{name\}/, episode.id);
+    assert.match(text, /Dev/);
+    assert.match(text, /देव/);
+    assert.equal(mine.wisdom.length, episode.wisdom.length + 1);
+    assert.equal(JSON.stringify(episode), before, 'the original story must not change');
+  }
+});
+
+test('without a name nothing changes, and the hero can be left as written', () => {
+  const [episode] = EPISODES;
+  assert.equal(personalise(episode, { name: '', nameHi: '', hero: true }), episode);
+  const kept = personalise(episode, { ...player, hero: false });
+  assert.deepEqual(kept.setup, episode.setup);
+  assert.match(kept.wisdom.at(-1).line.en, /^Dev,/);
+});
+
+test('a missing Hindi name falls back to the typed name', () => {
+  const mine = personalise(EPISODES[0], { name: 'Dev', nameHi: '', hero: true });
+  assert.match(mine.setup[0].line.hi, /Dev/);
+});
+
+test('names are cleaned before use', () => {
+  assert.equal(cleanName('  Mary-Jane   O’Neil '), 'Mary-Jane O’Neil');
+  assert.equal(cleanName('<b>“Dev”$&</b>1'), 'bDevb');
+  assert.equal(cleanName('देव'), 'देव');
+  assert.equal(cleanName('x'.repeat(50)).length, MAX_NAME);
+  assert.equal(cleanName(undefined), '');
 });

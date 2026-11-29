@@ -5,6 +5,9 @@ import { startFlow, advance } from './flow.js';
 import { homeScreen } from './home.js';
 import { watchScreen, SCREENS } from './screens.js';
 import { say } from './i18n.js';
+import { setHeroShirt } from './art.js';
+import { personalise } from './profile.js';
+import { profileScreen } from './profile-screen.js';
 import { el, button } from './dom.js';
 
 const root = document.getElementById('app');
@@ -14,6 +17,7 @@ let storage = null;
 try { storage = window.localStorage; } catch { /* storage blocked */ }
 
 let episode = null;
+let editingProfile = false;
 let leave = [];
 let later = [];
 let speaking = null;
@@ -46,6 +50,13 @@ const ctx = {
       render();
     }
   },
+  openProfile() {
+    const { name, nameHi, hero, shirt } = ctx.store.data;
+    ctx.draft = { name, nameHi, hero, shirt };
+    editingProfile = true;
+    history.pushState({ story: 'profile' }, '');
+    render();
+  },
   goHome() {
     if (history.state?.story) history.back();
     else showHome();
@@ -55,6 +66,7 @@ const ctx = {
 
 function showHome() {
   episode = null;
+  editingProfile = false;
   render();
 }
 
@@ -62,17 +74,18 @@ function header() {
   const { lang, sound } = ctx.store.data;
   const otherLang = lang === 'en' ? 'hi' : 'en';
   return el('header', {},
-    episode
+    episode || editingProfile
       ? button('🏠', ctx.goHome, 'round', { 'aria-label': say('home', lang) })
       : el('span', { class: 'logo', 'aria-hidden': 'true' }, '🪶'),
-    el('h1', {}, episode ? episode.title[lang] : say('appName', lang)),
+    el('h1', {}, episode ? episode.title[lang] : say(editingProfile ? 'profileTitle' : 'appName', lang)),
     button(say('otherLanguage', lang), () => { ctx.store.set({ lang: otherLang }); render(); }, 'chip', { lang: otherLang }),
     button(sound ? '🔊' : '🔇', () => { ctx.store.set({ sound: !sound }); render(); }, 'round',
       { 'aria-label': say(sound ? 'soundOn' : 'soundOff', lang) }));
 }
 
 function body() {
-  if (!episode) return homeScreen(ctx, EPISODES);
+  if (editingProfile) return profileScreen(ctx);
+  if (!episode) return homeScreen(ctx, EPISODES.map((e) => personalise(e, ctx.store.data)));
   const { step, choice } = ctx.flow;
   if (step === 'setup') return watchScreen(ctx, episode.setup);
   if (step === 'wisdom') return watchScreen(ctx, episode.wisdom);
@@ -87,10 +100,11 @@ function render() {
   speaking?.cancel();
   narrator.stop();
 
-  const { lang, sound } = ctx.store.data;
+  const { lang, sound, shirt } = ctx.store.data;
+  setHeroShirt(shirt);
   document.documentElement.lang = lang;
   document.title = say('appName', lang);
-  const screen = episode ? ctx.flow.step : 'home';
+  const screen = editingProfile ? 'profile' : episode ? ctx.flow.step : 'home';
   const notice = sound && !narrator.canSpeak(lang) ? el('p', { class: 'notice' }, say('noVoice', lang)) : null;
   const content = body().filter(Boolean);
   root.replaceChildren(header(), ...(notice ? [notice] : []), el('main', { class: `screen ${screen}` }, content));

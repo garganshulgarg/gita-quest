@@ -67,6 +67,12 @@ The stories also teach children that being respectful or peaceful never means st
 
 Along the way there is a quest map, nine powers to collect, a 72-block wisdom house to build and a catch practice game.
 
+## Make it yours
+
+Tap **Add your name** on the home screen. The child then gets a greeting, becomes the hero of the stories if you like, picks a shirt colour, and hears Sakha speak to them by name. The hero stories are written for a boy.
+
+The name stays on that device and is not part of this project, so enter it once on each phone or tablet.
+
 ## For parents and teachers
 
 - **Play together:** turn on "Play together with a grown-up". Each of you chooses in secret, then you compare and talk.
@@ -87,7 +93,7 @@ Narration uses the text-to-speech voices on your device, with a different pitch 
 
 ### Privacy
 
-The app has no accounts, ads, analytics or cookies, and it sends your child's choices nowhere. Progress is saved only in the browser on that device, so clearing site data erases it. Two things are outside the app's control: some devices use an online service to read text aloud, and GitHub Pages, which hosts the site, keeps its own server logs.
+The app has no accounts, ads, analytics or cookies, and it sends your child's choices nowhere. Progress and any name you add are saved only in the browser on that device, so clearing site data erases them. Two things are outside the app's control: some devices use an online service to read text aloud, and GitHub Pages, which hosts the site, keeps its own server logs.
 
 ## About the content
 
@@ -112,6 +118,7 @@ npm test
 | `src/art.js`, `src/scenery.js` | Characters, places and objects, drawn as SVG in code |
 | `src/screens.js`, `src/home.js`, `src/minigames.js` | What appears on screen |
 | `src/flow.js`, `src/game.js`, `src/store.js` | Story order, rewards and saved progress |
+| `src/profile.js`, `src/profile-screen.js` | The player’s name and look |
 | `src/narrator.js`, `src/player.js` | Speech and story playback |
 | `src/i18n.js` | Interface text in both languages |
 | `sw.js` | Offline support |

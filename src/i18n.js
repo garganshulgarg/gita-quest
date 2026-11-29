@@ -11,6 +11,27 @@ export const STRINGS = {
   play: t('Play', 'शुरू करो'),
   playAgain: t('Play again', 'फिर से खेलो'),
   together: t('Play together with a grown-up', 'किसी बड़े के साथ खेलो'),
+  greeting: t('Namaste, {name}! 🙏', 'नमस्ते, {name}! 🙏'),
+  worldTitleNamed: t('{name}’s wisdom house', '{name} का ज्ञान घर'),
+  powersTitleNamed: t('{name}’s powers', '{name} की शक्तियाँ'),
+  missionTitleNamed: t('{name}, your real-life mission', '{name}, तुम्हारा असली मिशन'),
+  sakhaToYou: t('{name}, you can choose well too. What will you try in your own life?',
+    '{name}, तुम भी अच्छा चुन सकते हो। अपनी ज़िंदगी में तुम क्या आज़माओगे?'),
+  profileTitle: t('Who is playing?', 'कौन खेल रहा है?'),
+  profileAdd: t('Add your name', 'अपना नाम जोड़ो'),
+  profileEdit: t('Change player', 'खिलाड़ी बदलो'),
+  nameLabel: t('Name in English', 'नाम अंग्रेज़ी में'),
+  nameHiLabel: t('Name in Hindi (optional)', 'नाम हिंदी में (चाहो तो)'),
+  hearName: t('Hear my name', 'मेरा नाम सुनो'),
+  shirtLabel: t('Choose your shirt', 'अपनी कमीज़ का रंग चुनो'),
+  colour: t('Colour', 'रंग'),
+  heroLabel: t('Make me the hero of the stories', 'कहानियों का हीरो मुझे बनाओ'),
+  heroNote: t('The hero stories are written for a boy.', 'हीरो वाली कहानियाँ लड़के के लिए लिखी गई हैं।'),
+  save: t('Save', 'सहेजो'),
+  removeName: t('Remove name', 'नाम हटाओ'),
+  nameNeeded: t('Please type a name first.', 'पहले नाम लिखो।'),
+  profilePrivacy: t('The name is saved only on this device. The app does not upload it, though some devices use an online service to read text aloud.',
+    'नाम केवल इसी डिवाइस पर सहेजा जाता है। ऐप इसे कहीं अपलोड नहीं करता, पर कुछ डिवाइस पढ़कर सुनाने के लिए ऑनलाइन सेवा लेते हैं।'),
   mapTitle: t('Quest map', 'खोज का नक्शा'),
   themes: t('Choose a topic', 'विषय चुनो'),
   theme_self: t('My Feelings', 'मेरी भावनाएँ'),
@@ -75,3 +96,4 @@ export const STRINGS = {
 };
 
 export const say = (key, lang) => STRINGS[key][lang];
+export const fill = (key, lang, name) => say(key, lang).replaceAll('{name}', () => name);

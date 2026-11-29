@@ -62,6 +62,15 @@ section.card, article.card { display: flex; flex-direction: column; gap: 10px; }
 .switch { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; cursor: pointer; }
 .switch input { width: 26px; height: 26px; accent-color: var(--main); }
 
+/* Player */
+.player { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.player h2 { margin: 0; font-size: 1.6rem; overflow-wrap: anywhere; }
+.text-row { display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
+.text-row input { min-height: 56px; border: 3px solid var(--main); border-radius: 14px; padding: 8px 14px; font: inherit; color: var(--ink); background: var(--bg); }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.swatch { min-width: 0; padding: 0; box-shadow: inset -6px -6px 0 #00000026; }
+.swatch[aria-pressed="true"] { border-color: var(--ink); transform: scale(1.08); }
+
 /* Quest map */
 .map { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
 .stop { position: relative; padding-left: 46px; }

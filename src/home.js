@@ -1,11 +1,19 @@
 import { el, button } from './dom.js';
 import { picture, card } from './widgets.js';
-import { say } from './i18n.js';
+import { say, fill } from './i18n.js';
+import { nameFor } from './profile.js';
 import { worldArt } from './scenery.js';
 import { BLUEPRINT, earnedBlocks } from './game.js';
 import { THEMES } from './episodes/index.js';
 
 const THEME_ICONS = { self: '💭', friends: '🧑‍🤝‍🧑', conflict: '🤝', family: '🏡' };
+
+// A heading that uses the child's name once one has been added.
+export function titled(ctx, plain, named) {
+  const { lang } = ctx.store.data;
+  const name = nameFor(ctx.store.data, lang);
+  return name ? fill(named, lang, name) : say(plain, lang);
+}
 
 export function worldCard(ctx, episodes) {
   const { lang } = ctx.store.data;
@@ -13,7 +21,7 @@ export function worldCard(ctx, episodes) {
   const art = el('div', { class: 'world-box' });
   art.innerHTML = worldArt(blocks);
   return el('section', { class: 'card world-card' },
-    el('h2', {}, say('worldTitle', lang)),
+    el('h2', {}, titled(ctx, 'worldTitle', 'worldTitleNamed')),
     art,
     el('p', { class: 'meta' }, `🧱 ${say('blocks', lang)}: ${blocks}/${BLUEPRINT.length}`),
     el('p', { class: 'meta' }, say(blocks === BLUEPRINT.length ? 'built' : 'howToEarn', lang)));
@@ -21,7 +29,7 @@ export function worldCard(ctx, episodes) {
 
 function powersCard(ctx, episodes) {
   const { lang, done } = ctx.store.data;
-  return card(el('h2', {}, say('powersTitle', lang)),
+  return card(el('h2', {}, titled(ctx, 'powersTitle', 'powersTitleNamed')),
     el('ul', { class: 'hotbar' }, episodes.map((episode) => {
       const has = done.includes(episode.id);
       return el('li', { class: has ? 'slot has' : 'slot' },
@@ -60,7 +68,15 @@ export function homeScreen(ctx, episodes) {
     el('p', {}, episode.mission[lang]),
     button(`🧱 ${say('didTry', lang)}`, () => { ctx.store.complete(episode.id); ctx.render(); })));
 
+  const name = nameFor(ctx.store.data, lang);
+  const player = name
+    ? el('div', { class: 'player' },
+      el('h2', {}, fill('greeting', lang, name)),
+      button(`✏️ ${say('profileEdit', lang)}`, ctx.openProfile, 'quiet'))
+    : button(`👤 ${say('profileAdd', lang)}`, ctx.openProfile, 'secondary');
+
   return [
+    player,
     el('p', { class: 'tagline' }, say('tagline', lang)),
     el('label', { class: 'switch' },
       el('input', { type: 'checkbox', checked: together, onchange: (e) => ctx.store.set({ together: e.target.checked }) }),

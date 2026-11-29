@@ -16,6 +16,11 @@ const PEOPLE = {
 };
 export const CHARACTERS = [...Object.keys(PEOPLE), 'sakha'];
 
+// The player may pick the hero's shirt.
+export const SHIRTS = [PEOPLE.aarav.shirt, '#e5484d', '#2f6fed', '#12a5a0', '#ff7a1a', '#6b4eff'];
+let heroShirt = SHIRTS[0];
+export const setHeroShirt = (colour) => { heroShirt = SHIRTS.includes(colour) ? colour : SHIRTS[0]; };
+
 const HAIR = {
   aarav: (c) => box(-23, -114, 46, 13, c) + box(-23, -103, 11, 9, c) + box(2, -119, 17, 6, c),
   kabir: (c) => box(-23, -103, 6, 14, c) + box(-23, -116, 46, 15, '#d63a2a') + box(8, -105, 27, 5, '#a82a1d'),
@@ -68,7 +73,7 @@ const ARMS = {
 export const POSES = Object.keys(ARMS);
 
 function person(who, mood, pose) {
-  const c = PEOPLE[who];
+  const c = who === 'aarav' ? { ...PEOPLE.aarav, shirt: heroShirt } : PEOPLE[who];
   const sitting = pose === 'sit';
   const arms = ARMS[pose].map(([x, y], i) => {
     const from = i === 0 ? -15 : 15;

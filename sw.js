@@ -1,6 +1,6 @@
 // Offline support: always try the network first so updates arrive,
 // and use the saved copy when there is no connection.
-const CACHE = 'gita-quest-v3';
+const CACHE = 'gita-quest-v4';
 const FILES = [
   './',
   './index.html',
@@ -18,6 +18,8 @@ const FILES = [
   './src/minigames.js',
   './src/narrator.js',
   './src/player.js',
+  './src/profile.js',
+  './src/profile-screen.js',
   './src/scene.js',
   './src/scenery.js',
   './src/screens.js',
