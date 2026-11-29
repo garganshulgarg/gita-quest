@@ -3,6 +3,7 @@ import { t, aarav, kabir, sakha, ground, home, beat, wise, feeling, AFTER_FEELIN
 
 export default {
   id: 'last-over',
+  theme: 'self',
   emoji: '🏏',
   title: t('The Last Over', 'आख़िरी ओवर'),
   summary: t('A dropped catch, a lost match, and a laugh that hurts.',

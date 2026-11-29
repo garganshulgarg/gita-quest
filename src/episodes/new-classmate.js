@@ -2,6 +2,7 @@ import { t, aarav, kabir, meera, sakha, school, beat, wise, feeling, AFTER_FEELI
 
 export default {
   id: 'new-classmate',
+  theme: 'friends',
   emoji: '🎒',
   title: t('The New Classmate', 'नई सहपाठी'),
   summary: t('Someone new is sitting all alone at lunch.',

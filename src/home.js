@@ -3,6 +3,9 @@ import { picture, card } from './widgets.js';
 import { say } from './i18n.js';
 import { worldArt } from './scenery.js';
 import { BLUEPRINT, earnedBlocks } from './game.js';
+import { THEMES } from './episodes/index.js';
+
+const THEME_ICONS = { self: '💭', friends: '🧑‍🤝‍🧑', conflict: '🤝', family: '🏡' };
 
 export function worldCard(ctx, episodes) {
   const { lang } = ctx.store.data;
@@ -31,7 +34,7 @@ export function homeScreen(ctx, episodes) {
   const { lang, tried, done, together, pending } = ctx.store.data;
   const next = episodes.find((e) => !done.includes(e.id));
 
-  const stops = episodes.map((episode, i) => {
+  const stop = (episode, i) => {
     const seen = (tried[episode.id] ?? []).length;
     const finished = done.includes(episode.id);
     return el('li', { class: `stop${finished ? ' finished' : ''}${episode === next ? ' next' : ''}` },
@@ -43,7 +46,14 @@ export function homeScreen(ctx, episodes) {
         el('p', { class: 'meta' }, `${say('explored', lang)}: ${'⭐'.repeat(seen)}${'☆'.repeat(episode.choices.length - seen)}`),
         button(`▶ ${say(finished ? 'playAgain' : 'play', lang)}`, () => ctx.open(episode),
           episode === next ? 'primary' : 'secondary')));
-  });
+  };
+
+  const heading = (theme) => `${THEME_ICONS[theme]} ${say(`theme_${theme}`, lang)}`;
+  const sections = THEMES.map((theme) => el('section', { class: 'theme', id: `theme-${theme}` },
+    el('h3', {}, heading(theme)),
+    el('ol', { class: 'map' }, episodes.map((e, i) => (e.theme === theme ? stop(e, i) : null)))));
+  const topics = el('nav', { class: 'topics', 'aria-label': say('themes', lang) }, THEMES.map((theme) =>
+    button(heading(theme), () => document.getElementById(`theme-${theme}`).scrollIntoView({ behavior: 'smooth' }), 'secondary')));
 
   const missions = episodes.filter((e) => pending.includes(e.id)).map((episode) => card(
     el('h2', {}, `${episode.emoji} ${say('waiting', lang)}`),
@@ -57,10 +67,11 @@ export function homeScreen(ctx, episodes) {
       el('span', {}, `👨‍👩‍👦 ${say('together', lang)}`)),
     el('p', { class: 'status' },
       `🧱 ${Math.min(earnedBlocks(ctx.store.data, episodes), BLUEPRINT.length)}/${BLUEPRINT.length}   `,
-      episodes.map((e) => (done.includes(e.id) ? e.power.emoji : '🔒')).join(' ')),
+      `🏅 ${episodes.filter((e) => done.includes(e.id)).length}/${episodes.length}`),
     ...missions,
     el('h2', {}, `🗺️ ${say('mapTitle', lang)}`),
-    el('ol', { class: 'map' }, stops),
+    topics,
+    ...sections,
     worldCard(ctx, episodes),
     powersCard(ctx, episodes),
     el('details', { class: 'card' }, el('summary', {}, say('grownupsTitle', lang)), el('p', {}, say('grownups', lang))),

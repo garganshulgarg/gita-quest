@@ -1,0 +1,121 @@
+import { t, aarav, kabir, meera, sakha, garden, beat, wise, feeling, AFTER_FEELING } from './kit.js';
+
+export default {
+  id: 'mango-dare',
+  theme: 'friends',
+  emoji: '🥭',
+  title: t('The Mango Dare', 'आम वाली चुनौती'),
+  summary: t('Friends dare Aarav to do something he knows is wrong.',
+    'दोस्त आरव को ऐसे काम के लिए उकसा रहे हैं जो वह गलत मानता है।'),
+  power: { emoji: '🦁', name: t('Courage', 'साहस') },
+  cover: garden([kabir(220, 'laugh', 'point'), aarav(330, 'surprised', 'stand', true)]),
+
+  setup: [
+    beat('Ripe mangoes hang over the neighbour’s wall.',
+      'पड़ोसी की दीवार के ऊपर पके आम लटक रहे हैं।',
+      garden([kabir(210, 'happy', 'point'), aarav(290, 'happy'), meera(360, 'happy')])),
+    beat('Kabir says, “Climb up and grab some. Or are you scared?”',
+      'कबीर बोला, “ऊपर चढ़कर कुछ आम तोड़ लाओ। या डर लगता है?”',
+      garden([kabir(210, 'laugh', 'point'), aarav(305, 'surprised', 'stand', true)]), 'kabir'),
+    beat('Everyone is looking at Aarav. His heart beats fast.',
+      'सब आरव को देख रहे हैं। उसका दिल ज़ोर से धड़क रहा है।',
+      garden([kabir(200, 'calm'), aarav(285, 'shy', 'slump', true), meera(360, 'surprised', 'stand', true)])),
+  ],
+
+  feel: {
+    question: t('What do you think Aarav is feeling?', 'तुम्हें क्या लगता है, आरव को कैसा महसूस हो रहा है?'),
+    options: [
+      feeling('worried', '😟', t('Worried', 'चिंता'),
+        t('Yes. He may fear losing his friends if he says no.',
+          'हाँ। शायद उसे डर है कि मना करने पर दोस्त छूट जाएँगे।')),
+      feeling('shy', '😳', t('Embarrassed', 'शर्मिंदगी'),
+        t('Yes. Nobody likes being called scared in front of others.',
+          'हाँ। सबके सामने डरपोक कहलाना किसी को अच्छा नहीं लगता।')),
+      feeling('torn', '😕', t('Confused', 'उलझन'),
+        t('Yes. Part of him wants to join in, and part of him knows it is wrong.',
+          'हाँ। मन का एक हिस्सा साथ देना चाहता है, और दूसरा जानता है कि यह गलत है।')),
+    ],
+    after: AFTER_FEELING,
+  },
+
+  question: t('What should Aarav do now?', 'अब आरव को क्या करना चाहिए?'),
+  choices: [
+    {
+      id: 'climb', emoji: '🧗',
+      label: t('Climb the wall to prove he is brave', 'बहादुरी दिखाने के लिए दीवार पर चढ़ जाए'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav starts climbing while the others cheer.',
+          'सबकी तालियों के बीच आरव दीवार पर चढ़ने लगा।',
+          garden([aarav(150, 'happy', 'reach'), kabir(250, 'happy', 'cheer', true), meera(340, 'surprised', 'stand', true)])),
+        beat('He slips and scrapes his arm. The neighbour calls out, and the others run.',
+          'पैर फिसला और उसका हाथ छिल गया। पड़ोसी ने आवाज़ लगाई, और बाकी सब भाग गए।',
+          garden([aarav(150, 'sad', 'sit')])),
+        beat('Aarav has to say sorry all by himself. The cheering did not last.',
+          'आरव को अकेले ही माफ़ी माँगनी पड़ी। तालियाँ बस पल भर की थीं।',
+          garden([aarav(250, 'shy', 'slump')], null, 'evening')),
+      ],
+      reflect: t('Who was still beside him when trouble came?', 'मुसीबत आने पर उसके साथ कौन खड़ा रहा?'),
+    },
+    {
+      id: 'keep-watch', emoji: '👀',
+      label: t('Only keep watch while someone else does it', 'खुद न चढ़े, बस पहरा दे'),
+      effects: { calm: 1, friends: 2, grow: 1 },
+      beats: [
+        beat('Aarav says, “I will just keep watch for you.”',
+          'आरव बोला, “मैं बस तुम्हारे लिए नज़र रखूँगा।”',
+          garden([kabir(170, 'happy', 'reach'), aarav(320, 'shy')]), 'aarav'),
+        beat('Kabir takes the mangoes. The neighbour sees them both.',
+          'कबीर ने आम तोड़ लिए। पड़ोसी ने दोनों को देख लिया।',
+          garden([kabir(180, 'surprised', 'cheer'), aarav(310, 'surprised')])),
+        beat('Aarav picked nothing, but he still helped. His heart feels heavy.',
+          'आरव ने कुछ नहीं तोड़ा, पर साथ तो दिया था। उसका मन भारी है।',
+          garden([aarav(250, 'sad', 'slump')], null, 'evening')),
+      ],
+      reflect: t('Is helping with something wrong very different from doing it?',
+        'गलत काम में मदद करना, क्या उसे करने से बहुत अलग है?'),
+    },
+    {
+      id: 'say-no', emoji: '🛑',
+      label: t('Say “No. They are not ours. Let’s ask first.”', 'कहे “नहीं। ये हमारे नहीं हैं। पहले पूछ लेते हैं।”'),
+      effects: { calm: 2, friends: 2, grow: 3 },
+      beats: [
+        beat('Aarav says, “No. Those are not ours. Let’s ask first.”',
+          'आरव बोला, “नहीं। वे आम हमारे नहीं हैं। पहले पूछ लेते हैं।”',
+          garden([kabir(220, 'surprised'), aarav(315, 'calm', 'offer', true)]), 'aarav'),
+        beat('Kabir laughs, “Scaredy-cat!” Aarav still says no.',
+          'कबीर हँसा, “डरपोक कहीं का!” पर आरव अपनी बात पर टिका रहा।',
+          garden([kabir(220, 'laugh', 'point'), aarav(315, 'calm', 'stand', true)]), 'kabir'),
+        beat('Meera joins him, and they go to ask the neighbour. Slowly, Kabir follows.',
+          'मीरा उसके साथ हो ली, और दोनों पड़ोसी से पूछने चल दिए। कबीर भी धीरे-धीरे पीछे आ गया।',
+          garden([kabir(200, 'shy'), aarav(290, 'happy'), meera(355, 'happy', 'offer')])),
+      ],
+      reflect: t('Which needed more courage: climbing the wall or saying no?',
+        'ज़्यादा हिम्मत किसमें थी: दीवार पर चढ़ने में या “ना” कहने में?'),
+    },
+  ],
+
+  wisdom: [
+    wise('Friends sometimes push us, and it is hard to be the only one saying no.',
+      'दोस्त कभी-कभी हम पर ज़ोर डालते हैं, और अकेले मना करना मुश्किल होता है।', [sakha(200)]),
+    wise('Krishna says a clear mind knows what should be done, what should not, and what is truly worth fearing.',
+      'कृष्ण कहते हैं कि अच्छी बुद्धि जानती है कि क्या करना चाहिए, क्या नहीं, और किससे डरना ठीक है।',
+      [sakha(130), aarav(280, 'calm', 'stand', true)]),
+    wise('A real friend does not need you to do wrong. If you feel forced, tell a grown-up you trust.',
+      'सच्चा दोस्त तुमसे गलत काम नहीं करवाता। ज़बरदस्ती महसूस हो तो किसी भरोसेमंद बड़े को बताओ।',
+      [sakha(90), aarav(210, 'happy', 'offer'), meera(320, 'happy', 'offer', true)]),
+  ],
+
+  verse: {
+    ref: '18.30',
+    sanskrit: 'प्रवृत्तिं च निवृत्तिं च कार्याकार्ये भयाभये।\nबन्धं मोक्षं च या वेत्ति बुद्धिः सा पार्थ सात्त्विकी॥',
+    meaning: t(
+      'Good understanding knows when to act and when to hold back, what should and should not be done, what to fear and what not to fear, and what ties us down and what sets us free.',
+      'जो बुद्धि जानती है कि कब करना है और कब रुकना है, क्या करना चाहिए और क्या नहीं, किससे डरना है और किससे नहीं, तथा क्या बाँधता है और क्या मुक्त करता है, वह सात्त्विक बुद्धि है।'),
+  },
+
+  talk: t('Has anyone pushed you to do something you did not want to? What could you say next time?',
+    'क्या किसी ने तुम पर ऐसा कुछ करने का ज़ोर डाला जो तुम नहीं चाहते थे? अगली बार क्या कहोगे?'),
+  mission: t('Make up your own “No, thank you” sentence and practise saying it aloud.',
+    'अपना “नहीं, धन्यवाद” वाला वाक्य बनाओ और उसे ज़ोर से बोलने का अभ्यास करो।'),
+};

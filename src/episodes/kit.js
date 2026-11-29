@@ -6,12 +6,15 @@ export const aarav = actor('aarav');
 export const kabir = actor('kabir');
 export const meera = actor('meera');
 export const maa = actor('maa');
+export const dada = actor('dada');
+export const pihu = actor('pihu');
 export const sakha = (x) => actor('sakha')(x, 'calm');
 
 const stage = (place) => (actors, prop = null, time = 'day') => ({ place, time, actors, prop });
 export const ground = stage('ground');
 export const home = stage('home');
 export const school = stage('school');
+export const garden = stage('garden');
 export const sky = (actors) => ({ place: 'sky', time: 'night', actors, prop: null });
 
 // `speaker` says whose voice reads the words inside “quotes”.

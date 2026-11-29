@@ -1,6 +1,6 @@
 // Offline support: always try the network first so updates arrive,
 // and use the saved copy when there is no connection.
-const CACHE = 'gita-quest-v2';
+const CACHE = 'gita-quest-v3';
 const FILES = [
   './',
   './index.html',
@@ -29,6 +29,11 @@ const FILES = [
   './src/episodes/five-minutes.js',
   './src/episodes/new-classmate.js',
   './src/episodes/not-yet.js',
+  './src/episodes/mango-dare.js',
+  './src/episodes/out-or-not.js',
+  './src/episodes/the-push.js',
+  './src/episodes/dadaji-way.js',
+  './src/episodes/fallen-tower.js',
 ];
 
 self.addEventListener('install', (event) => {

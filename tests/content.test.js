@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { EPISODES } from '../src/episodes/index.js';
+import { EPISODES, THEMES } from '../src/episodes/index.js';
 import { STRINGS } from '../src/i18n.js';
 import { CHARACTERS, MOODS, POSES, characterArt } from '../src/art.js';
 import { PLACES, PROPS, backgroundArt, propArt, worldArt } from '../src/scenery.js';
@@ -79,6 +79,14 @@ test('each path has meters, and the stories can finish the house', () => {
   }
   assert.ok(possibleBlocks(EPISODES) >= BLUEPRINT.length);
   for (const count of [0, 5, BLUEPRINT.length]) assert.doesNotMatch(worldArt(count), /undefined|NaN/);
+});
+
+test('every story sits under a topic with names in both languages', () => {
+  for (const episode of EPISODES) assert.ok(THEMES.includes(episode.theme), `${episode.id} has no topic`);
+  for (const theme of THEMES) {
+    assert.ok(EPISODES.some((e) => e.theme === theme), `${theme} has no stories`);
+    assert.ok(STRINGS[`theme_${theme}`], `${theme} has no name`);
+  }
 });
 
 test('offline file list matches the files in the project', () => {

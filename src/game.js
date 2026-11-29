@@ -5,13 +5,19 @@ export const REWARDS = { path: 1, finish: 2, mission: 3 };
 export const METERS = ['calm', 'friends', 'grow'];
 
 // [column, level, material], listed in the order the blocks are placed.
+const row = (start, ...kinds) => [...Array(start).fill(null), ...kinds];
+const repeat = (count, kind) => Array(count).fill(kind);
+const windows = row(1, 'wall', 'wall', 'glass', 'wall', 'wood', 'wood', 'wall', 'glass', 'wall', 'wall');
 const levels = [
-  ['stone', 'stone', 'stone', 'stone', 'stone', 'stone', 'stone', 'stone'],
-  [null, 'wall', 'wall', 'wood', 'wood', 'wall', 'wall'],
-  [null, 'wall', 'glass', 'wood', 'wood', 'glass', 'wall'],
-  [null, 'roof', 'roof', 'roof', 'roof', 'roof', 'roof'],
-  [null, null, 'roof', 'roof', 'roof', 'roof'],
-  [null, null, null, 'gold', 'gold'],
+  repeat(12, 'stone'),
+  windows,
+  windows,
+  row(1, ...repeat(10, 'wall')),
+  repeat(12, 'roof'),
+  row(2, ...repeat(8, 'roof')),
+  row(3, ...repeat(6, 'roof')),
+  row(5, 'gold', 'gold'),
+  row(5, 'gold', 'gold'),
 ];
 export const BLUEPRINT = levels.flatMap((kinds, level) =>
   kinds.map((kind, col) => (kind ? [col, level, kind] : null)).filter(Boolean));

@@ -2,6 +2,7 @@ import { t, aarav, maa, sakha, home, beat, wise, feeling, AFTER_FEELING } from '
 
 export default {
   id: 'five-minutes',
+  theme: 'self',
   emoji: '📱',
   title: t('Five More Minutes', 'बस पाँच मिनट और'),
   summary: t('The game is exciting, and it is time to stop.',

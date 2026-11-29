@@ -9,6 +9,8 @@ export const VOICES = {
   kabir: { pitch: 1.35, rate: 1.03 },
   meera: { pitch: 1.75, rate: 0.98 },
   maa: { pitch: 1.05, rate: 0.93 },
+  dada: { pitch: 0.75, rate: 0.84 },
+  pihu: { pitch: 1.95, rate: 1.02 },
   sakha: { pitch: 1.4, rate: 0.86 },
 };
 

@@ -2,6 +2,7 @@ import { t, aarav, meera, sakha, school, beat, wise, feeling, AFTER_FEELING } fr
 
 export default {
   id: 'not-yet',
+  theme: 'self',
   emoji: '🧮',
   title: t('I Can’t Do It!', 'मुझसे नहीं होगा!'),
   summary: t('A tricky sum, and a gloomy voice inside.',

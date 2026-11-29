@@ -11,6 +11,8 @@ const PEOPLE = {
   kabir: { skin: '#b97a50', shirt: '#2f9e63', trim: '#bdf0d4', hair: '#160f0a', legs: '#3d3550' },
   meera: { skin: '#d29a6e', shirt: '#8e4fd1', trim: '#ffd6f0', hair: '#231209', legs: '#47306e' },
   maa: { skin: '#c68b62', shirt: '#d9486e', trim: '#ffd23f', hair: '#1b0f0a', legs: '#a92f52', size: 1.16 },
+  dada: { skin: '#bd845c', shirt: '#f1e6cc', trim: '#c7a45a', hair: '#e9e9ee', legs: '#8d8272', size: 1.14 },
+  pihu: { skin: '#d6a074', shirt: '#ff7eb6', trim: '#fff0a8', hair: '#2a160c', legs: '#c2558a', size: 0.72 },
 };
 export const CHARACTERS = [...Object.keys(PEOPLE), 'sakha'];
 
@@ -21,6 +23,15 @@ const HAIR = {
     box(10, -121, 14, 8, '#ff7eb6'),
   maa: (c) => box(-13, -128, 26, 13, c) + box(-24, -115, 48, 14, c) + box(-26, -108, 8, 30, c) +
     box(18, -108, 8, 30, c) + box(-2.5, -100, 5, 5, '#c0262c'),
+  dada: (c) => box(-26, -106, 8, 24, c) + box(18, -106, 8, 24, c) + box(-20, -114, 40, 6, c),
+  pihu: (c) => box(-23, -115, 46, 14, c) + box(-34, -108, 12, 18, c) + box(22, -108, 12, 18, c) +
+    box(-33, -112, 10, 6, '#ffd23f') + box(23, -112, 10, 6, '#ffd23f'),
+};
+
+// Things worn on top of the face.
+const frame = (x) => `<rect x="${x}" y="-96" width="15" height="14" fill="none" stroke="#4a4f63" stroke-width="2.5"/>`;
+const OVER_FACE = {
+  dada: frame(-17) + frame(2) + box(-2, -91, 4, 3, '#4a4f63') + box(-12, -85, 24, 4, '#e9e9ee'),
 };
 
 const eye = (x) => box(x, -93, 9, 8, '#fff') + box(x + 3, -93, 5, 8, INK);
@@ -73,7 +84,7 @@ function person(who, mood, pose) {
       ${arms}
       <g transform="translate(0 ${drop})">
         ${box(-22, -110, 44, 44, c.skin, 'rx="3"')}${box(15, -110, 7, 44, '#000', 'opacity="0.12"')}
-        ${HAIR[who](c.hair)}${FACES[mood]}
+        ${HAIR[who](c.hair)}${FACES[mood]}${OVER_FACE[who] ?? ''}
       </g>
     </g></g></g>`;
 }

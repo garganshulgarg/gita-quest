@@ -1,0 +1,122 @@
+import { t, aarav, kabir, meera, sakha, ground, home, beat, wise, feeling, AFTER_FEELING } from './kit.js';
+
+export default {
+  id: 'out-or-not',
+  theme: 'conflict',
+  emoji: '⚖️',
+  title: t('Out or Not Out?', 'आउट या नॉट आउट?'),
+  summary: t('Friends disagree about what really happened.', 'दोस्तों में बहस है कि असल में हुआ क्या था।'),
+  power: { emoji: '🗣️', name: t('Kind Words', 'मीठे बोल') },
+  cover: ground([aarav(120, 'angry', 'point'), kabir(290, 'angry', 'point', true)], 'ball-ground'),
+
+  setup: [
+    beat('Aarav is batting. The ball hits something, and Kabir catches it.',
+      'आरव बल्लेबाज़ी कर रहा है। गेंद किसी चीज़ से टकराई और कबीर ने उसे लपक लिया।',
+      ground([aarav(130, 'surprised', 'offer'), kabir(290, 'happy', 'reach', true)], 'ball-high')),
+    beat('Kabir shouts, “Out! You are out!”',
+      'कबीर चिल्लाया, “आउट! तुम आउट हो!”',
+      ground([aarav(130, 'surprised'), kabir(280, 'happy', 'cheer', true)], 'ball-ground'), 'kabir'),
+    beat('Aarav says, “No! It only touched my shoe!”',
+      'आरव बोला, “नहीं! गेंद तो बस मेरे जूते से लगी थी!”',
+      ground([aarav(140, 'angry', 'point'), kabir(280, 'surprised', 'stand', true)], 'ball-ground'), 'aarav'),
+    beat('Now both are sure they are right, and the game has stopped.',
+      'अब दोनों को लगता है कि वही सही हैं, और खेल रुक गया है।',
+      ground([aarav(110, 'angry', 'point'), meera(205, 'surprised'), kabir(300, 'angry', 'point', true)], 'ball-ground')),
+  ],
+
+  feel: {
+    question: t('What do you think Aarav is feeling?', 'तुम्हें क्या लगता है, आरव को कैसा महसूस हो रहा है?'),
+    options: [
+      feeling('angry', '😠', t('Angry', 'गुस्सा'),
+        t('Yes. When someone does not believe us, anger can come quickly.',
+          'हाँ। जब कोई हमारी बात न माने तो जल्दी गुस्सा आ सकता है।')),
+      feeling('worried', '😟', t('Worried', 'चिंता'),
+        t('Yes. He may be afraid of losing his turn.', 'हाँ। शायद उसे अपनी बारी जाने का डर है।')),
+      feeling('sad', '😢', t('Hurt', 'बुरा लगना'),
+        t('Yes. It hurts to feel that nobody is listening.',
+          'हाँ। जब लगे कि कोई सुन नहीं रहा, तो बहुत बुरा लगता है।')),
+    ],
+    after: AFTER_FEELING,
+  },
+
+  question: t('What should Aarav do now?', 'अब आरव को क्या करना चाहिए?'),
+  choices: [
+    {
+      id: 'name-calling', emoji: '😠',
+      label: t('Shout “You are a cheater!”', 'चिल्लाए “तुम बेईमान हो!”'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav shouts, “You are a cheater!”',
+          'आरव चिल्लाया, “तुम बेईमान हो!”',
+          ground([aarav(130, 'angry', 'point'), kabir(280, 'surprised', 'stand', true)], 'ball-ground'), 'aarav'),
+        beat('Kabir shouts back. Now they are fighting about names, not about the ball.',
+          'कबीर भी चिल्लाया। अब झगड़ा गेंद का नहीं, एक-दूसरे को बुरा कहने का हो गया।',
+          ground([aarav(140, 'angry', 'point'), kabir(260, 'angry', 'point', true)], 'ball-ground')),
+        beat('The game ends, and everyone goes home upset.',
+          'खेल बंद हो गया और सब दुखी होकर घर चले गए।',
+          ground([aarav(70, 'sad', 'slump', true), kabir(330, 'sad', 'slump')], 'ball-ground', 'evening')),
+      ],
+      reflect: t('Did calling a name help anyone see what really happened?',
+        'बुरा नाम देने से क्या किसी को पता चला कि असल में क्या हुआ था?'),
+    },
+    {
+      id: 'take-bat', emoji: '🏏',
+      label: t('Pick up his bat and leave', 'अपना बल्ला उठाए और चल दे'),
+      effects: { calm: 2, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav picks up the bat. “My bat, my rules. I am going.”',
+          'आरव ने बल्ला उठाया। “बल्ला मेरा, नियम मेरे। मैं जा रहा हूँ।”',
+          ground([aarav(90, 'angry', 'offer', true), kabir(290, 'surprised', 'stand', true)], 'ball-ground'), 'aarav'),
+        beat('The others stand there with nothing to play with.',
+          'बाकी बच्चे खड़े रह गए। अब खेलने को कुछ नहीं था।',
+          ground([meera(160, 'sad'), kabir(260, 'sad', 'slump')], 'ball-ground', 'evening')),
+        beat('At home he still thinks he was right. But he has no one to play with.',
+          'घर पर उसे अब भी लगता है कि वह सही था। पर साथ खेलने वाला कोई नहीं।',
+          home([aarav(200, 'sad', 'sit')], 'bat', 'evening')),
+      ],
+      reflect: t('He had the last word. What did he lose?', 'आख़िरी बात तो उसकी रही। पर उसने क्या खो दिया?'),
+    },
+    {
+      id: 'listen', emoji: '👂',
+      label: t('Say “Tell me what you saw. Then I will tell you.”',
+        'कहे “पहले बताओ तुमने क्या देखा, फिर मैं बताऊँगा।”'),
+      effects: { calm: 3, friends: 3, grow: 3 },
+      beats: [
+        beat('Aarav says calmly, “Tell me what you saw. Then I will tell you.”',
+          'आरव ने शांति से कहा, “पहले बताओ तुमने क्या देखा, फिर मैं बताऊँगा।”',
+          ground([aarav(130, 'calm', 'offer'), kabir(280, 'surprised', 'stand', true)], 'ball-ground'), 'aarav'),
+        beat('Kabir explains. Then Meera says, “I could not see it clearly either.”',
+          'कबीर ने अपनी बात बताई। फिर मीरा बोली, “साफ़ तो मुझे भी नहीं दिखा।”',
+          ground([aarav(110, 'calm'), meera(205, 'calm', 'offer'), kabir(300, 'calm', 'stand', true)], 'ball-ground'), 'meera'),
+        beat('They agree to bowl that ball again. Nobody wins the argument, and the game goes on.',
+          'सब वह गेंद दोबारा डालने पर राज़ी हुए। बहस कोई नहीं जीता, पर खेल चलता रहा।',
+          ground([aarav(110, 'happy', 'offer'), meera(205, 'happy', 'cheer'), kabir(300, 'happy', 'cheer', true)], 'ball-toss')),
+      ],
+      reflect: t('What changed when each person got a turn to speak?', 'जब सबको बोलने का मौका मिला, तो क्या बदला?'),
+    },
+  ],
+
+  wisdom: [
+    wise('Friends will not always agree. That is normal.',
+      'दोस्त हर बात पर एकमत नहीं होंगे। यह स्वाभाविक है।', [sakha(200)]),
+    wise('Krishna teaches that good speech is true, kind and helpful, and does not stir up hurt.',
+      'कृष्ण सिखाते हैं कि अच्छी बात वह है जो सच्ची, प्यारी और भलाई वाली हो और किसी का मन न दुखाए।',
+      [sakha(130), kabir(280, 'calm', 'stand', true)]),
+    wise('You can disagree with someone and still speak kindly to them.',
+      'किसी से असहमत होकर भी तुम उससे प्यार से बात कर सकते हो।',
+      [sakha(90), aarav(210, 'happy', 'offer'), kabir(320, 'happy', 'offer', true)]),
+  ],
+
+  verse: {
+    ref: '17.15',
+    sanskrit: 'अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत्।\nस्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते॥',
+    meaning: t(
+      'Words that do not upset others, that are truthful, pleasant and helpful, along with regular study of sacred books, are called the discipline of speech.',
+      'जो वचन किसी को व्याकुल न करे, सच्चा, प्रिय और हितकारी हो, तथा शास्त्रों का नियमित अध्ययन — यही वाणी का तप कहलाता है।'),
+  },
+
+  talk: t('How do we disagree in our family? Which words help us listen?',
+    'हमारे घर में असहमति होने पर हम कैसे बात करते हैं? कौन-से शब्द सुनने में मदद करते हैं?'),
+  mission: t('In your next argument, ask “What did you see?” before you answer.',
+    'अगली बहस में जवाब देने से पहले पूछो, “तुमने क्या देखा?”'),
+};
