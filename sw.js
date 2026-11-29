@@ -1,0 +1,61 @@
+// Offline support: always try the network first so updates arrive,
+// and use the saved copy when there is no connection.
+const CACHE = 'gita-quest-v2';
+const FILES = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './src/styles.css',
+  './src/app.js',
+  './src/art.js',
+  './src/dom.js',
+  './src/flow.js',
+  './src/game.js',
+  './src/home.js',
+  './src/i18n.js',
+  './src/minigames.js',
+  './src/narrator.js',
+  './src/player.js',
+  './src/scene.js',
+  './src/scenery.js',
+  './src/screens.js',
+  './src/store.js',
+  './src/widgets.js',
+  './src/episodes/index.js',
+  './src/episodes/kit.js',
+  './src/episodes/last-over.js',
+  './src/episodes/five-minutes.js',
+  './src/episodes/new-classmate.js',
+  './src/episodes/not-yet.js',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  // Other apps share this origin on GitHub Pages, so only remove our own old caches.
+  event.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys
+      .filter((key) => key.startsWith('gita-quest-') && key !== CACHE)
+      .map((key) => caches.delete(key))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const fresh = await fetch(request);
+      if (fresh.ok) await cache.put(request, fresh.clone());
+      return fresh;
+    } catch {
+      const saved = await cache.match(request, { ignoreSearch: true });
+      return saved ?? Response.error();
+    }
+  })());
+});

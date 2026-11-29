@@ -1,0 +1,121 @@
+import { t, aarav, meera, sakha, school, beat, wise, feeling, AFTER_FEELING } from './kit.js';
+
+export default {
+  id: 'not-yet',
+  emoji: '🧮',
+  title: t('I Can’t Do It!', 'मुझसे नहीं होगा!'),
+  summary: t('A tricky sum, and a gloomy voice inside.',
+    'एक टेढ़ा सवाल, और मन की एक निराश आवाज़।'),
+  power: { emoji: '🌟', name: t('Self-belief', 'आत्मविश्वास') },
+  cover: school([aarav(170, 'sad', 'sit'), meera(320, 'happy', 'stand', true)], 'books'),
+
+  setup: [
+    beat('Today’s maths sum is tricky. Aarav gets it wrong three times.',
+      'आज का गणित का सवाल टेढ़ा है। आरव का जवाब तीन बार गलत आया।',
+      school([aarav(170, 'surprised', 'sit')], 'books')),
+    beat('Meera has already finished hers.',
+      'मीरा का काम तो पूरा भी हो गया।',
+      school([aarav(170, 'sad', 'sit'), meera(325, 'happy', 'cheer', true)], 'books')),
+    beat('A voice inside Aarav says, “You are just bad at maths.”',
+      'आरव के मन में आवाज़ आई, “तुमसे गणित होता ही नहीं।”',
+      school([aarav(170, 'sad', 'sit')], 'books'), 'aarav'),
+  ],
+
+  feel: {
+    question: t('What do you think Aarav is feeling?', 'तुम्हें क्या लगता है, आरव को कैसा महसूस हो रहा है?'),
+    options: [
+      feeling('sad', '😢', t('Sad', 'उदासी'),
+        t('Yes. He tried and tried, and it still did not work.',
+          'हाँ। उसने बार-बार कोशिश की, फिर भी जवाब सही नहीं आया।')),
+      feeling('angry', '😠', t('Annoyed', 'झुंझलाहट'),
+        t('Yes. When something will not work, it can feel very annoying.',
+          'हाँ। जब कोई काम न बने तो बहुत झुंझलाहट होती है।')),
+      feeling('shy', '😳', t('Embarrassed', 'शर्मिंदगी'),
+        t('Yes. He may think everyone else finds it easy.',
+          'हाँ। शायद उसे लगता है कि बाकी सबके लिए यह आसान है।')),
+    ],
+    after: AFTER_FEELING,
+  },
+
+  question: t('What should Aarav do now?', 'अब आरव को क्या करना चाहिए?'),
+  choices: [
+    {
+      id: 'give-up', emoji: '✋',
+      label: t('Push the page away and give up', 'कागज़ दूर हटा दे और हार मान ले'),
+      effects: { calm: 1, friends: 2, grow: 1 },
+      beats: [
+        beat('Aarav pushes the page away. “I will never get it.”',
+          'आरव ने कागज़ दूर हटा दिया। “यह मुझे कभी नहीं आएगा।”',
+          school([aarav(150, 'angry', 'point')], 'books'), 'aarav'),
+        beat('The sum stays unsolved. The next day’s lesson feels even harder.',
+          'सवाल अधूरा ही रह गया। अगले दिन का पाठ और भी मुश्किल लगा।',
+          school([aarav(170, 'sad', 'sit')], 'books')),
+        beat('Now every time he sees maths, that gloomy voice gets louder.',
+          'अब गणित देखते ही मन की वह निराश आवाज़ और तेज़ हो जाती है।',
+          school([aarav(170, 'sad', 'sit')], 'books', 'evening')),
+      ],
+      reflect: t('Did believing the voice make it quieter or louder?',
+        'उस आवाज़ को सच मानने से वह धीमी हुई या तेज़?'),
+    },
+    {
+      id: 'copy', emoji: '👀',
+      label: t('Quietly copy Meera’s answer', 'चुपके से मीरा का जवाब उतार ले'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav copies Meera’s answer. His page looks perfect.',
+          'आरव ने मीरा का जवाब उतार लिया। उसका पन्ना एकदम सही दिखने लगा।',
+          school([aarav(170, 'happy', 'sit'), meera(315, 'surprised', 'stand', true)], 'books')),
+        beat('The teacher asks him to explain it. He cannot.',
+          'शिक्षक ने उससे सवाल समझाने को कहा। वह नहीं समझा पाया।',
+          school([aarav(190, 'shy', 'slump'), meera(325, 'sad', 'stand', true)])),
+        beat('The page was full, but the sum is still a mystery to him.',
+          'पन्ना तो भर गया, पर सवाल उसे अब भी समझ नहीं आया।',
+          school([aarav(170, 'sad', 'sit')], 'books', 'evening')),
+      ],
+      reflect: t('What did the copied answer not give him?', 'नकल किए हुए जवाब से उसे क्या नहीं मिला?'),
+    },
+    {
+      id: 'yet', emoji: '🌱',
+      label: t('Say “I can’t do it yet. Will you show me one step?”',
+        'कहे “मुझसे अभी नहीं हो रहा। क्या एक कदम समझाओगी?”'),
+      effects: { calm: 2, friends: 3, grow: 3 },
+      beats: [
+        beat('Aarav takes a breath. “I can’t do it yet. Will you show me the first step?”',
+          'आरव ने साँस ली। “मुझसे अभी नहीं हो रहा। क्या पहला कदम समझाओगी?”',
+          school([aarav(170, 'calm', 'sit'), meera(315, 'surprised', 'stand', true)], 'books'), 'aarav'),
+        beat('Meera draws it using little blocks. “Try it this way.”',
+          'मीरा ने छोटे-छोटे ब्लॉक बनाकर समझाया। “ऐसे करके देखो।”',
+          school([aarav(170, 'happy', 'sit'), meera(300, 'happy', 'offer', true)], 'books'), 'meera'),
+        beat('The next sum goes wrong once, then right. It does not look so scary now.',
+          'अगला सवाल पहले गलत हुआ, फिर सही। अब वह उतना डरावना नहीं लगता।',
+          school([aarav(150, 'happy', 'cheer'), meera(300, 'happy', 'cheer', true)])),
+      ],
+      reflect: t('How did the little word “yet” change things?', '“अभी” जैसे छोटे शब्द ने बात कैसे बदल दी?'),
+    },
+  ],
+
+  wisdom: [
+    wise('Your mind can talk to you like a friend, or like an enemy.',
+      'तुम्हारा मन तुमसे दोस्त की तरह भी बात कर सकता है, और दुश्मन की तरह भी।',
+      [sakha(200)]),
+    wise('Krishna told Arjuna: lift yourself up. Do not pull yourself down.',
+      'कृष्ण ने अर्जुन से कहा था: अपने आप को खुद ऊपर उठाओ। खुद को नीचे मत गिराओ।',
+      [sakha(130), aarav(280, 'calm', 'stand', true)]),
+    wise('When the voice says you cannot, answer it kindly: not yet, but I am learning.',
+      'जब मन कहे कि तुमसे नहीं होगा, तो प्यार से जवाब दो: अभी नहीं, पर मैं सीख रहा हूँ।',
+      [sakha(130), aarav(280, 'happy', 'cheer', true)]),
+  ],
+
+  verse: {
+    ref: '6.5',
+    sanskrit: 'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
+    meaning: t(
+      'Lift yourself up by your own effort; do not let yourself sink. You can be your own friend, and you can also be your own enemy.',
+      'मनुष्य अपने आप को खुद ऊपर उठाए, खुद को गिरने न दे। क्योंकि वह स्वयं ही अपना मित्र है और स्वयं ही अपना शत्रु।'),
+  },
+
+  talk: t('What does the voice in your head say when something is hard? What would a friend say?',
+    'जब कुछ मुश्किल लगता है तो मन क्या कहता है? एक दोस्त उसकी जगह क्या कहता?'),
+  mission: t('Next time you think “I can’t”, add the word “yet” and try one more step.',
+    'अगली बार “मुझसे नहीं होगा” लगे, तो “अभी” जोड़ो और एक कदम और कोशिश करो।'),
+};

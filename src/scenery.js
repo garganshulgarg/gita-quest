@@ -1,0 +1,84 @@
+// Block-style backgrounds, objects, and the world the child builds.
+import { box } from './art.js';
+import { BLUEPRINT } from './game.js';
+
+export const WIDTH = 400;
+export const HEIGHT = 250;
+export const FLOOR = 215;
+
+const SKIES = { day: ['#7ec8ff', '#d9f1ff'], evening: ['#ff8f66', '#ffdca0'], night: ['#121846', '#3a2a68'] };
+
+const row = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
+
+const clouds = [[40, 34], [215, 22]].map(([x, y]) =>
+  `<g class="cloud">${box(x, y, 50, 14, '#fff', 'opacity="0.9"')}${box(x + 12, y - 10, 24, 10, '#fff', 'opacity="0.9"')}</g>`).join('');
+
+const sun = (time) => (time === 'night'
+  ? box(330, 26, 34, 34, '#e8ecff')
+  : box(328, time === 'day' ? 24 : 92, 40, 40, time === 'day' ? '#ffd23f' : '#ff6a3d'));
+
+const grassBlocks = row(16, (i) =>
+  box(i * 25, 190, 25, 13, i % 2 ? '#5cbb4f' : '#52ad47') +
+  box(i * 25, 203, 25, 24, i % 2 ? '#8b5a34' : '#7d4f2d') +
+  box(i * 25, 227, 25, 23, i % 2 ? '#744829' : '#81532f'));
+
+const hills = [[0, 160, 75], [50, 140, 50], [175, 168, 90], [290, 148, 60], [330, 165, 70]]
+  .map(([x, y, w]) => box(x, y, w, 190 - y, '#86cf77')).join('');
+
+const PLACE_ART = {
+  ground: (time) => `${sun(time)}${time === 'night' ? '' : clouds}${hills}${grassBlocks}
+    ${box(24, 176, 6, 39, '#f2d9a0')}${box(36, 176, 6, 39, '#f2d9a0')}${box(48, 176, 6, 39, '#f2d9a0')}${box(22, 171, 34, 6, '#e0bd7a')}`,
+  school: (time) => `${sun(time)}${box(34, 70, 230, 125, '#d9825b')}${box(24, 56, 250, 18, '#8f4a33')}
+    ${row(3, (i) => box(54 + i * 70, 92, 40, 38, '#bfe6ff') + box(72 + i * 70, 92, 4, 38, '#8f4a33'))}
+    ${box(128, 148, 42, 47, '#6d4326')}${row(16, (i) => box(i * 25, 195, 25, 55, i % 2 ? '#c9c2b5' : '#bdb5a6'))}`,
+  home: (time) => `${box(0, 0, WIDTH, HEIGHT, time === 'night' ? '#6d5a86' : time === 'evening' ? '#dcb9a0' : '#ffe9c7')}
+    ${box(36, 30, 112, 92, '#8a5a36')}<rect x="44" y="38" width="96" height="76" fill="url(#UID)"/>
+    ${box(89, 38, 6, 76, '#8a5a36')}${box(44, 73, 96, 6, '#8a5a36')}
+    ${row(8, (i) => box(i * 50, 195, 50, 55, i % 2 ? '#b07a4f' : '#a16d45'))}
+    ${box(282, 132, 106, 66, '#6c8ed4')}${box(272, 170, 126, 36, '#5575bd')}`,
+  sky: () => `${row(14, (i) => box((i * 97) % 390, 12 + ((i * 53) % 150), 5, 5, '#fff', `class="star" style="animation-delay:${(i % 6) * 0.35}s"`))}
+    ${row(16, (i) => box(i * 25, 214, 25, 36, i % 2 ? '#2b2360' : '#241d52'))}`,
+};
+export const PLACES = Object.keys(PLACE_ART);
+
+export function backgroundArt(place, time, uid) {
+  const [top, bottom] = SKIES[time];
+  return `<defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#${uid})"/>
+    ${PLACE_ART[place](time).replaceAll('UID', uid)}`;
+}
+
+const ball = (state) => `<g class="ball ball-${state}">${box(-9, -9, 18, 18, '#c0262c', 'rx="3"')}${box(-2, -9, 4, 18, '#fff')}</g>`;
+
+const PROP_ART = {
+  'ball-high': () => ball('high'),
+  'ball-drop': () => ball('drop'),
+  'ball-ground': () => ball('ground'),
+  'ball-toss': () => ball('toss'),
+  tablet: () => box(222, 168, 34, 24, '#222a3d') + box(226, 172, 26, 16, '#7ee0ff', 'class="glow-soft"'),
+  books: () => box(205, 178, 70, 8, '#8a5a36') + box(211, 186, 7, 29, '#8a5a36') + box(262, 186, 7, 29, '#8a5a36') +
+    box(214, 171, 30, 7, '#2f6fed') + box(246, 173, 24, 5, '#fff'),
+  tiffin: () => box(250, 196, 30, 19, '#b9c4cc') + box(250, 196, 30, 5, '#8a99a6') + box(261, 191, 8, 5, '#8a99a6'),
+};
+export const PROPS = Object.keys(PROP_ART);
+export const propArt = (name) => PROP_ART[name]();
+
+const MATERIALS = { stone: '#9aa3ad', wall: '#e8b96a', wood: '#8a5a36', glass: '#8fd8ff', roof: '#d9573f', gold: '#ffcf33' };
+
+// The house the child builds: filled blocks are earned, outlines are still to come.
+export function worldArt(count) {
+  const size = 18;
+  const blocks = BLUEPRINT.map(([col, level, kind], i) => {
+    const x = 8 + col * size;
+    const y = 112 - level * size;
+    return i < count
+      ? box(x, y, size, size, MATERIALS[kind], 'stroke="#00000040" stroke-width="1.5"')
+      : box(x + 1, y + 1, size - 2, size - 2, 'none', 'stroke="#ffffffb0" stroke-width="1" stroke-dasharray="3 3"');
+  }).join('');
+  const done = count >= BLUEPRINT.length
+    ? box(78, 4, 3, 22, '#8a5a36') + box(81, 4, 22, 13, '#ff8a1f', 'class="float"')
+    : '';
+  return `<svg viewBox="0 0 160 142" class="world" aria-hidden="true">${box(0, 0, 160, 142, '#6fb8f0')}
+    ${box(0, 130, 160, 12, '#52ad47')}${blocks}${done}</svg>`;
+}

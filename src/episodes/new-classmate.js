@@ -1,0 +1,121 @@
+import { t, aarav, kabir, meera, sakha, school, beat, wise, feeling, AFTER_FEELING } from './kit.js';
+
+export default {
+  id: 'new-classmate',
+  emoji: '🎒',
+  title: t('The New Classmate', 'नई सहपाठी'),
+  summary: t('Someone new is sitting all alone at lunch.',
+    'खाने की छुट्टी में कोई नया बिल्कुल अकेला बैठा है।'),
+  power: { emoji: '💛', name: t('Kindness', 'दया') },
+  cover: school([aarav(110, 'calm', 'offer'), meera(310, 'sad', 'sit', true)], 'tiffin'),
+
+  setup: [
+    beat('A new girl, Meera, joins Aarav’s class. At lunch, she sits all alone.',
+      'आरव की कक्षा में मीरा नाम की नई लड़की आई है। खाने की छुट्टी में वह अकेली बैठी है।',
+      school([kabir(60, 'happy'), aarav(130, 'happy'), meera(320, 'sad', 'sit', true)], 'tiffin')),
+    beat('Meera says a word differently. Kabir giggles and copies her.',
+      'मीरा ने एक शब्द कुछ अलग तरह से बोला। कबीर हँसकर उसकी नकल करने लगा।',
+      school([kabir(90, 'laugh', 'point'), aarav(165, 'surprised'), meera(320, 'shy', 'sit', true)], 'tiffin')),
+    beat('Meera looks down at her lunch box. Aarav sees it all.',
+      'मीरा चुपचाप अपना टिफ़िन देखने लगी। आरव यह सब देख रहा है।',
+      school([aarav(150, 'sad'), meera(310, 'sad', 'sit', true)], 'tiffin')),
+  ],
+
+  feel: {
+    question: t('What do you think Meera is feeling?', 'तुम्हें क्या लगता है, मीरा को कैसा महसूस हो रहा है?'),
+    options: [
+      feeling('sad', '😢', t('Lonely', 'अकेलापन'),
+        t('Yes. Being alone in a new place can feel very lonely.',
+          'हाँ। नई जगह पर अकेले होना बहुत सूना लग सकता है।')),
+      feeling('shy', '😳', t('Embarrassed', 'शर्मिंदगी'),
+        t('Yes. Being copied can make someone want to hide.',
+          'हाँ। जब कोई हमारी नकल करता है तो छिप जाने का मन करता है।')),
+      feeling('worried', '😟', t('Worried', 'चिंता'),
+        t('Yes. She may wonder if anyone will be her friend.',
+          'हाँ। शायद वह सोच रही है कि क्या कोई उसका दोस्त बनेगा।')),
+    ],
+    after: AFTER_FEELING,
+  },
+
+  question: t('What should Aarav do now?', 'अब आरव को क्या करना चाहिए?'),
+  choices: [
+    {
+      id: 'laugh', emoji: '😆',
+      label: t('Laugh along with Kabir', 'कबीर के साथ हँसे'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav laughs too. For a moment he feels part of the fun.',
+          'आरव भी हँस पड़ा। एक पल के लिए उसे लगा कि वह मज़े में शामिल है।',
+          school([kabir(90, 'laugh', 'point'), aarav(170, 'laugh', 'point'), meera(320, 'sad', 'sit', true)], 'tiffin')),
+        beat('Meera shuts her lunch box and walks away.',
+          'मीरा ने टिफ़िन बंद किया और वहाँ से चली गई।',
+          school([kabir(80, 'surprised'), aarav(160, 'surprised'), meera(365, 'sad', 'slump')])),
+        beat('Next day, Meera does not come out at lunch. Aarav feels uneasy.',
+          'अगले दिन मीरा खाने की छुट्टी में बाहर ही नहीं आई। आरव का मन भारी हो गया।',
+          school([aarav(200, 'sad', 'slump')])),
+      ],
+      reflect: t('The laugh was short. How long might the hurt last?',
+        'हँसी तो पल भर की थी। मीरा का दुख कितनी देर रहा होगा?'),
+    },
+    {
+      id: 'ignore', emoji: '🙈',
+      label: t('Look away and keep eating', 'नज़र फेर ले और खाना खाता रहे'),
+      effects: { calm: 2, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav stays quiet. “It is not my problem,” he tells himself.',
+          'आरव चुप रहा। उसने मन में कहा, “मुझे इससे क्या?”',
+          school([aarav(120, 'calm', 'sit'), meera(320, 'sad', 'sit', true)], 'tiffin'), 'aarav'),
+        beat('The next day, Meera eats alone again.',
+          'अगले दिन भी मीरा ने अकेले खाना खाया।',
+          school([meera(280, 'sad', 'sit', true)], 'tiffin')),
+        beat('Aarav did not tease her. But nobody helped her either.',
+          'आरव ने उसे चिढ़ाया नहीं। पर किसी ने उसकी मदद भी नहीं की।',
+          school([aarav(110, 'sad'), meera(320, 'sad', 'sit', true)], 'tiffin', 'evening')),
+      ],
+      reflect: t('What could just one friend have changed?', 'बस एक दोस्त साथ देता तो क्या बदल जाता?'),
+    },
+    {
+      id: 'invite', emoji: '🤗',
+      label: t('Say “Come, sit with us!”', 'कहे “आओ, हमारे साथ बैठो!”'),
+      effects: { calm: 3, friends: 3, grow: 2 },
+      beats: [
+        beat('Aarav walks over. “Come, sit with us! What is in your tiffin?”',
+          'आरव उसके पास गया। “आओ, हमारे साथ बैठो! टिफ़िन में क्या लाई हो?”',
+          school([kabir(70, 'surprised'), aarav(215, 'happy', 'offer'), meera(320, 'surprised', 'sit', true)], 'tiffin'), 'aarav'),
+        beat('Kabir makes a face. Aarav says calmly, “She is our classmate.”',
+          'कबीर ने मुँह बनाया। आरव ने शांति से कहा, “यह हमारी सहपाठी है।”',
+          school([kabir(90, 'shy'), aarav(190, 'calm', 'offer', true), meera(310, 'calm', 'stand', true)]), 'aarav'),
+        beat('Meera shares her snack. Soon all three are talking and laughing together.',
+          'मीरा ने अपना नाश्ता बाँटा। थोड़ी ही देर में तीनों साथ बातें करने और हँसने लगे।',
+          school([kabir(80, 'happy', 'cheer'), aarav(180, 'happy'), meera(300, 'happy', 'offer', true)], 'tiffin')),
+      ],
+      reflect: t('It took courage to walk over. Who felt better because of it?',
+        'उसके पास जाने में हिम्मत लगी। इससे किस-किस को अच्छा लगा?'),
+    },
+  ],
+
+  wisdom: [
+    wise('Everyone wants to feel they belong. Meera does, and so do you.',
+      'हर कोई चाहता है कि उसे अपनाया जाए। मीरा भी, और तुम भी।',
+      [sakha(200)]),
+    wise('Krishna says a person who hates no one, and is friendly and kind to all, is dear to him.',
+      'कृष्ण कहते हैं कि जो किसी से द्वेष नहीं करता और सबसे मित्रता और दया रखता है, वह उन्हें प्रिय है।',
+      [sakha(130), meera(280, 'calm', 'stand', true)]),
+    wise('One kind step can change someone’s whole day.',
+      'दया का एक छोटा कदम किसी का पूरा दिन बदल सकता है।',
+      [sakha(90), aarav(210, 'happy', 'offer'), meera(320, 'happy', 'offer', true)]),
+  ],
+
+  verse: {
+    ref: '12.13–14',
+    sanskrit: 'अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च।\nनिर्ममो निरहङ्कारः समदुःखसुखः क्षमी॥\nसन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः।\nमय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः॥',
+    meaning: t(
+      'One who hates no living being, who is friendly and kind, free of selfishness and pride, steady in joy and sorrow, forgiving, content, self-controlled, determined and devoted to me, is dear to me.',
+      'जो किसी भी प्राणी से द्वेष नहीं करता, सबका मित्र और दयालु है, ममता और अहंकार से दूर है, सुख-दुख में एक-सा रहता है, क्षमा करता है, संतुष्ट, संयमी, दृढ़ और मुझमें मन लगाने वाला है, वह भक्त मुझे प्रिय है।'),
+  },
+
+  talk: t('Tell each other about a time you felt new or left out. Who helped?',
+    'एक-दूसरे को बताओ कि कब तुम्हें नया या अकेला महसूस हुआ था। किसने साथ दिया?'),
+  mission: t('Today, invite someone to join you, or say something kind to them.',
+    'आज किसी को अपने साथ शामिल करो, या उससे कोई प्यारी बात कहो।'),
+};
