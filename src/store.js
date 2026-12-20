@@ -6,7 +6,7 @@ const KEY = 'gita-quest';
 const defaults = () => ({
   lang: 'en', sound: true, together: false,
   tried: {}, done: [], pending: [], missions: [], catchBest: 0,
-  name: '', nameHi: '', hero: true, shirt: '', look: 'blocks', avatar: {},
+  name: '', nameHi: '', hero: true, shirt: '', look: 'blocks', avatar: {}, quest: {},
 });
 
 export function createStore(storage) {

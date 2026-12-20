@@ -1,0 +1,55 @@
+/* City Quest */
+.quest { position: relative; height: max(480px, calc(100dvh - 150px)); overflow: hidden; border-radius: 20px; background: linear-gradient(#9fdcff, #58ab5c); }
+.quest-view, .quest-pad { position: absolute; inset: 0; }
+.quest-pad { touch-action: none; cursor: pointer; user-select: none; }
+.ring, .knob { position: absolute; border-radius: 50%; pointer-events: none; }
+.ring { width: 110px; height: 110px; margin: -55px 0 0 -55px; border: 4px solid #ffffffcc; background: #00000033; }
+.ring[hidden] { display: none; }
+.knob { left: 29px; top: 29px; width: 44px; height: 44px; background: #ffffff; }
+.quest-hud { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.quest-hud div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.pill { padding: 4px 14px; border-radius: 999px; background: #0d0826d9; color: #ffffff; font-weight: 800; }
+.radar { width: 96px; height: 96px; border: 3px solid #ffffff; border-radius: 50%; }
+.quest-goal { position: absolute; left: 8px; right: 8px; top: 112px; margin: 0; padding: 6px 12px; border-radius: 12px; background: #ffd23f; color: #2a2140; font-weight: 800; text-align: center; pointer-events: none; }
+.quest-actions { position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; gap: 10px; justify-content: center; }
+.quest-actions[hidden] { display: none; }
+.quest-actions .button { flex: 1; max-width: 220px; box-shadow: 0 4px 12px #00000066; }
+.quest.talking .radar, .quest.talking .quest-goal { display: none; }
+.card-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.card-top .round { width: 44px; min-height: 44px; font-size: 1.1rem; }
+.quest-card { gap: 6px; padding: 10px; }
+.quest-card section, .quest-card .options { gap: 6px; }
+.quest-card .problem { font-size: clamp(0.95rem, 4.2vw, 1.15rem); line-height: 1.35; }
+.quest-card .button { min-height: 48px; padding: 6px 12px; }
+.quest-card .option { font-size: clamp(0.9rem, 4vw, 1.05rem); line-height: 1.3; gap: 10px; border-color: var(--main); }
+.quest-card .option .emoji { font-size: 1.6rem; }
+.quest-card { position: absolute; left: 6px; right: 6px; bottom: 6px; max-height: 82%; overflow-y: auto; overscroll-behavior: contain; animation: rise 0.35s ease-out backwards; }
+.quest-card[hidden] { display: none; }
+.quest.flat { height: auto; min-height: 480px; display: flex; flex-direction: column; gap: 12px; padding: 130px 8px 8px; }
+.quest.flat .quest-card, .quest.flat .quest-actions { position: static; max-height: none; }
+.quest.flat .quest-view, .quest.flat .radar { display: none; }
+.quest.flat .quest-goal { position: static; }
+.quest.flat { padding-top: 90px; }
+.concept { align-self: center; padding: 2px 14px; border-radius: 999px; background: var(--accent); color: #2a2140; font-weight: 800; }
+.problem { text-align: center; font-size: 1.2rem; font-weight: 700; }
+.delta { text-align: center; font-size: 2rem; font-weight: 900; animation: pop 0.5s ease-out; }
+.delta.up { color: #2f9e4f; }
+.delta.down { color: #e5484d; }
+.lesson { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 14px; border: 3px solid var(--accent); text-align: center; }
+.breathe-hold { position: relative; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; }
+.breathe-hold span:last-child { position: relative; }
+.breath-fill { position: absolute; inset: 0; width: 0; background: #52b9d988; }
+.breathe-hold.holding .breath-fill { width: 100%; transition: width 3s linear; }
+.quest-button { font-size: 1.3rem; background: linear-gradient(90deg, #7b2ff7, #ff3d7f); color: #ffffff; box-shadow: 0 6px 18px #ff3d7f66; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .quest { height: max(300px, calc(100dvh - 90px)); }
+  .quest-card { left: auto; width: min(54%, 460px); max-height: calc(100% - 12px); gap: 4px; padding: 6px 8px; }
+  .quest-card .options, .quest-card section { gap: 4px; }
+  .quest-card .button { min-height: 40px; padding: 2px 10px; }
+  .quest-card .card-top .round { width: 36px; min-height: 36px; }
+  .quest-card .concept { margin: 0; }
+  .quest-card .problem { font-size: 0.95rem; line-height: 1.25; }
+  .quest-card .option { font-size: 0.9rem; }
+  .quest-card .option .emoji { font-size: 1.3rem; }
+  .quest-goal { top: 8px; left: 130px; right: 120px; }
+}

@@ -15,7 +15,7 @@ export function release(scene) {
 }
 
 // `build(THREE)` returns { scene, camera, resize, frame, drag, tap }.
-export function mount(box, slot, build, { shadows = false } = {}) {
+export function mount(box, slot, build, { shadows = false, animate = false } = {}) {
   let stopped = false;
   let cleanup = () => {};
   if (!canDraw3d()) return () => {};
@@ -36,7 +36,8 @@ export function mount(box, slot, build, { shadows = false } = {}) {
     box.replaceChildren(canvas);
     box.classList.add('live');
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // A game has to keep moving even when less motion is asked for.
+    const still = !animate && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let time = still ? 100 : 0;
     let last = null;
     const draw = () => renderer.render(view.scene, view.camera);

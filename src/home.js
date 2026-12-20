@@ -33,7 +33,8 @@ function heroCard(ctx) {
   const { lang, look } = ctx.store.data;
   const city = look === 'city';
   const box = el('div', { class: 'hero', 'aria-hidden': 'true' }, city ? '🚗' : feather('big-feather'));
-  return [live(ctx, box, 'hero', city ? cityDrive(ctx.store.data.avatar) : island),
+  return [button(`🎮 ${say('playQuest', lang)}`, ctx.openQuest, 'quest-button'),
+    live(ctx, box, 'hero', city ? cityDrive(ctx.store.data.avatar) : island),
     el('p', { class: 'hint' }, say(canDraw3d() ? (city ? 'heroHintCity' : 'heroHintBlocks') : 'threeOff', lang)),
     city ? button(`🧢 ${say('avatarMake', lang)}`, ctx.openAvatar) : null];
 }

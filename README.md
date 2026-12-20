@@ -76,6 +76,10 @@ Tap **Add your name** on the home screen. The child then gets a greeting, become
 
 The name stays on that device and is not part of this project, so enter it once on each phone or tablet.
 
+## City Quest
+
+A 3D city to explore on foot or by car. People with everyday problems wait at glowing markers. A good choice earns points; a poor one loses a few (never below zero) and can be tried again. Holding the breathing button before choosing earns a bonus. Each game day has five problems and ends with a real-life mission and a nudge to stop playing. Problems live in `src/quest/day*.js`. The story mode is unchanged: its blocks are never taken away.
+
 ## Two worlds
 
 The child can switch between **Block World** and **Sunset City**, an original open-world-style city with neon skylines, palm trees and a car to steer. The stories are the same in both. In Sunset City they play as 3D scenes with original game-style characters, and the child can design their own hero with **Make your character**. The 3D scenes use [three.js](https://threejs.org) 0.182.0 (MIT licence), copied into `src/vendor/`; where 3D is not available, flat pictures are shown instead. Animation is reduced when the device asks for less motion.

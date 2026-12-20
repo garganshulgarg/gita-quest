@@ -15,6 +15,7 @@ import { setCast } from './scene3d.js';
 import { cleanAvatar } from './avatar.js';
 import { avatarScreen } from './avatar-screen.js';
 import { feather } from './feather-icon.js';
+import { questScreen } from './quest/screen.js';
 
 const root = document.getElementById('app');
 const narrator = createNarrator();
@@ -25,6 +26,7 @@ try { storage = window.localStorage; } catch { /* storage blocked */ }
 let episode = null;
 let editingProfile = false;
 let editingAvatar = false;
+let questing = false;
 let leave = [];
 let later = [];
 let speaking = null;
@@ -70,6 +72,12 @@ const ctx = {
     history.pushState({ story: 'avatar' }, '');
     render();
   },
+  openQuest() {
+    ctx.quest = null;
+    questing = true;
+    history.pushState({ story: 'quest' }, '');
+    render();
+  },
   goHome() {
     if (history.state?.story) history.back();
     else showHome();
@@ -81,6 +89,7 @@ function showHome() {
   episode = null;
   editingProfile = false;
   editingAvatar = false;
+  questing = false;
   render();
 }
 
@@ -88,10 +97,10 @@ function header() {
   const { lang, sound } = ctx.store.data;
   const otherLang = lang === 'en' ? 'hi' : 'en';
   return el('header', {},
-    episode || editingProfile || editingAvatar
+    episode || editingProfile || editingAvatar || questing
       ? button('🏠', ctx.goHome, 'round', { 'aria-label': say('home', lang) })
       : feather('logo'),
-    el('h1', {}, episode ? episode.title[lang] : say(editingAvatar ? 'avatarTitle' : editingProfile ? 'profileTitle' : 'appName', lang)),
+    el('h1', {}, episode ? episode.title[lang] : say(questing ? 'questTitle' : editingAvatar ? 'avatarTitle' : editingProfile ? 'profileTitle' : 'appName', lang)),
     button(say('otherLanguage', lang), () => { ctx.store.set({ lang: otherLang }); render(); }, 'chip', { lang: otherLang }),
     button(sound ? '🔊' : '🔇', () => { ctx.store.set({ sound: !sound }); render(); }, 'round',
       { 'aria-label': say(sound ? 'soundOn' : 'soundOff', lang) }));
@@ -99,6 +108,7 @@ function header() {
 
 function body() {
   if (editingAvatar) return avatarScreen(ctx);
+  if (questing) return questScreen(ctx);
   if (editingProfile) return profileScreen(ctx);
   if (!episode) return homeScreen(ctx, EPISODES.map((e) => personalise(e, ctx.store.data)));
   const { step, choice } = ctx.flow;
@@ -122,7 +132,7 @@ function render() {
   applyLook(look, document);
   document.documentElement.lang = lang;
   document.title = say('appName', lang);
-  const screen = editingAvatar ? 'avatar' : editingProfile ? 'profile' : episode ? ctx.flow.step : 'home';
+  const screen = questing ? 'questing' : editingAvatar ? 'avatar' : editingProfile ? 'profile' : episode ? ctx.flow.step : 'home';
   const notice = sound && !narrator.canSpeak(lang) ? el('p', { class: 'notice' }, say('noVoice', lang)) : null;
   const content = body().filter(Boolean);
   root.replaceChildren(header(), ...(notice ? [notice] : []), el('main', { class: `screen ${screen}` }, content));
