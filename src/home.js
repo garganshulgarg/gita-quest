@@ -5,6 +5,12 @@ import { nameFor } from './profile.js';
 import { worldArt } from './scenery.js';
 import { BLUEPRINT, earnedBlocks } from './game.js';
 import { THEMES } from './episodes/index.js';
+import { LOOKS, LOOK_ICONS } from './look.js';
+import { celebrate } from './effects.js';
+import { mount } from './three/stage.js';
+import { house } from './three/house.js';
+import { cityDrive } from './three/city.js';
+import { island } from './three/island.js';
 
 const THEME_ICONS = { routine: '⏰', self: '💭', friends: '🧑‍🤝‍🧑', conflict: '🤝', family: '🏡' };
 
@@ -15,14 +21,38 @@ export function titled(ctx, plain, named) {
   return name ? fill(named, lang, name) : say(plain, lang);
 }
 
+// Puts a 3D scene into a box once the box is on the page, and stops it on leaving.
+function live(ctx, box, slot, build) {
+  ctx.afterRender(() => ctx.onLeave(mount(box, slot, build)));
+  return box;
+}
+
+function heroCard(ctx) {
+  const { lang, look } = ctx.store.data;
+  const city = look === 'city';
+  const box = el('div', { class: 'hero', 'aria-hidden': 'true' }, city ? '🚗' : '🪶');
+  return [live(ctx, box, 'hero', city ? cityDrive : island),
+    el('p', { class: 'hint' }, say(city ? 'heroHintCity' : 'heroHintBlocks', lang))];
+}
+
+function lookPicker(ctx) {
+  const { lang, look } = ctx.store.data;
+  return [el('h2', {}, say('lookTitle', lang)),
+    el('div', { class: 'looks', role: 'group', 'aria-label': say('lookTitle', lang) }, LOOKS.map((name) => button(
+      [el('span', { class: 'emoji', 'aria-hidden': 'true' }, LOOK_ICONS[name]), el('span', {}, say(`look_${name}`, lang))],
+      () => { ctx.store.set({ look: name }); ctx.render(); },
+      `look look-${name}`, { 'aria-pressed': String(name === look) })))];
+}
+
 export function worldCard(ctx, episodes) {
-  const { lang } = ctx.store.data;
+  const { lang, look } = ctx.store.data;
   const blocks = Math.min(earnedBlocks(ctx.store.data, episodes), BLUEPRINT.length);
   const art = el('div', { class: 'world-box' });
   art.innerHTML = worldArt(blocks);
   return el('section', { class: 'card world-card' },
     el('h2', {}, titled(ctx, 'worldTitle', 'worldTitleNamed')),
-    art,
+    live(ctx, art, 'house', house(blocks, look)),
+    el('p', { class: 'hint' }, say('houseHint', lang)),
     el('p', { class: 'meta' }, `🧱 ${say('blocks', lang)}: ${blocks}/${BLUEPRINT.length}`),
     el('p', { class: 'meta' }, say(blocks === BLUEPRINT.length ? 'built' : 'howToEarn', lang)));
 }
@@ -66,7 +96,7 @@ export function homeScreen(ctx, episodes) {
   const missions = episodes.filter((e) => pending.includes(e.id)).map((episode) => card(
     el('h2', {}, `${episode.emoji} ${say('waiting', lang)}`),
     el('p', {}, episode.mission[lang]),
-    button(`🧱 ${say('didTry', lang)}`, () => { ctx.store.complete(episode.id); ctx.render(); })));
+    button(`🧱 ${say('didTry', lang)}`, () => { ctx.store.complete(episode.id); ctx.render(); celebrate(); })));
 
   const name = nameFor(ctx.store.data, lang);
   const player = name
@@ -76,8 +106,10 @@ export function homeScreen(ctx, episodes) {
     : button(`👤 ${say('profileAdd', lang)}`, ctx.openProfile, 'secondary');
 
   return [
+    ...heroCard(ctx),
     player,
     el('p', { class: 'tagline' }, say('tagline', lang)),
+    ...lookPicker(ctx),
     el('label', { class: 'switch' },
       el('input', { type: 'checkbox', checked: together, onchange: (e) => ctx.store.set({ together: e.target.checked }) }),
       el('span', {}, `👨‍👩‍👦 ${say('together', lang)}`)),

@@ -9,6 +9,8 @@ import { setHeroShirt } from './art.js';
 import { personalise } from './profile.js';
 import { profileScreen } from './profile-screen.js';
 import { el, button } from './dom.js';
+import { applyLook } from './look.js';
+import { setSceneLook } from './scenery.js';
 
 const root = document.getElementById('app');
 const narrator = createNarrator();
@@ -71,12 +73,12 @@ function showHome() {
 }
 
 function header() {
-  const { lang, sound } = ctx.store.data;
+  const { lang, sound, look } = ctx.store.data;
   const otherLang = lang === 'en' ? 'hi' : 'en';
   return el('header', {},
     episode || editingProfile
       ? button('🏠', ctx.goHome, 'round', { 'aria-label': say('home', lang) })
-      : el('span', { class: 'logo', 'aria-hidden': 'true' }, '🪶'),
+      : el('span', { class: 'logo', 'aria-hidden': 'true' }, look === 'city' ? '🌴' : '🪶'),
     el('h1', {}, episode ? episode.title[lang] : say(editingProfile ? 'profileTitle' : 'appName', lang)),
     button(say('otherLanguage', lang), () => { ctx.store.set({ lang: otherLang }); render(); }, 'chip', { lang: otherLang }),
     button(sound ? '🔊' : '🔇', () => { ctx.store.set({ sound: !sound }); render(); }, 'round',
@@ -100,8 +102,10 @@ function render() {
   speaking?.cancel();
   narrator.stop();
 
-  const { lang, sound, shirt } = ctx.store.data;
+  const { lang, sound, shirt, look } = ctx.store.data;
   setHeroShirt(shirt);
+  setSceneLook(look);
+  applyLook(look, document);
   document.documentElement.lang = lang;
   document.title = say('appName', lang);
   const screen = editingProfile ? 'profile' : episode ? ctx.flow.step : 'home';

@@ -1,6 +1,7 @@
 // Block-style backgrounds, objects, and the world the child builds.
 import { box } from './art.js';
 import { BLUEPRINT } from './game.js';
+import { CITY_ART, CITY_SKIES } from './scenery-city.js';
 
 export const WIDTH = 400;
 export const HEIGHT = 250;
@@ -46,12 +47,16 @@ const PLACE_ART = {
 };
 export const PLACES = Object.keys(PLACE_ART);
 
+let city = false;
+export const setSceneLook = (look) => { city = look === 'city'; };
+
 export function backgroundArt(place, time, uid) {
-  const [top, bottom] = SKIES[time];
+  const [top, bottom] = (city ? CITY_SKIES : SKIES)[time];
+  const art = city ? CITY_ART[place](time, PLACE_ART) : PLACE_ART[place](time);
   return `<defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#${uid})"/>
-    ${PLACE_ART[place](time).replaceAll('UID', uid)}`;
+    ${art.replaceAll('UID', uid)}`;
 }
 
 const ball = (state) => `<g class="ball ball-${state}">${box(-9, -9, 18, 18, '#c0262c', 'rx="3"')}${box(-2, -9, 4, 18, '#fff')}</g>`;

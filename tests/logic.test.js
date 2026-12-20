@@ -80,6 +80,13 @@ test('exploring and doing everything builds exactly the whole house', () => {
   assert.equal(earnedBlocks(store.data, EPISODES), BLUEPRINT.length);
 });
 
+test('the chosen world is remembered, and unknown ones fall back to blocks', () => {
+  const storage = memory();
+  createStore(storage).set({ look: 'city' });
+  assert.equal(createStore(storage).data.look, 'city');
+  assert.equal(createStore(memory('{"look":"space"}')).data.look, 'blocks');
+});
+
 test('a catching round counts ten throws and no more', () => {
   const round = createRound();
   let result;

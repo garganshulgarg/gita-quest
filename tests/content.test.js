@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { EPISODES, THEMES } from '../src/episodes/index.js';
 import { STRINGS } from '../src/i18n.js';
 import { CHARACTERS, MOODS, POSES, characterArt } from '../src/art.js';
-import { PLACES, PROPS, backgroundArt, propArt, worldArt } from '../src/scenery.js';
+import { PLACES, PROPS, backgroundArt, propArt, worldArt, setSceneLook } from '../src/scenery.js';
 import { METERS, BLUEPRINT, possibleBlocks } from '../src/game.js';
 import { VOICES, voiceParts } from '../src/narrator.js';
 
@@ -45,6 +45,16 @@ test('every scene uses artwork that exists', () => {
       }
     }
   }
+});
+
+test('every place can be drawn in Sunset City at every time of day', () => {
+  setSceneLook('city');
+  for (const place of PLACES) {
+    for (const time of ['day', 'evening', 'night']) {
+      assert.doesNotMatch(backgroundArt(place, time, 'x'), /undefined|NaN|UID/, `${place} ${time}`);
+    }
+  }
+  setSceneLook('blocks');
 });
 
 test('choice and episode ids are unique', () => {

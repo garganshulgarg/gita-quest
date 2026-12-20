@@ -7,6 +7,7 @@ import { picture, card, meters } from './widgets.js';
 import { worldCard, titled } from './home.js';
 import { breatheScreen, catchScreen } from './minigames.js';
 import { EPISODES } from './episodes/index.js';
+import { celebrate } from './effects.js';
 
 // A video-like screen for the setup, a chosen path, or Sakha's words.
 export function watchScreen(ctx, beats) {
@@ -24,6 +25,12 @@ export function watchScreen(ctx, beats) {
       ctx.beatIndex = i;
       scene.show(b.scene);
       caption.textContent = b.line[lang];
+      // Restart the little entrance animation for each new line.
+      for (const node of [scene.element, caption]) {
+        node.classList.remove('in');
+        node.getBoundingClientRect();
+        node.classList.add('in');
+      }
       [...progress.children].forEach((dot, n) => dot.classList.toggle('on', n <= i));
     },
     onPause: (paused) => {
@@ -159,7 +166,7 @@ export const SCREENS = {
   mission(ctx, episode) {
     const { lang, missions } = ctx.store.data;
     ctx.store.finish(episode.id);
-    ctx.afterRender(() => ctx.speak(episode.mission[lang]));
+    ctx.afterRender(() => { ctx.speak(episode.mission[lang]); celebrate(); });
     const alreadyTried = missions.includes(episode.id);
     return [
       el('p', { class: 'banner reward' }, `${episode.power.emoji} ${say('newPower', lang)}: ${episode.power.name[lang]}`),

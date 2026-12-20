@@ -76,6 +76,10 @@ Tap **Add your name** on the home screen. The child then gets a greeting, become
 
 The name stays on that device and is not part of this project, so enter it once on each phone or tablet.
 
+## Two worlds
+
+The child can switch between **Block World** and **Sunset City**, an original open-world-style city with neon skylines, palm trees and a car to steer. The stories are the same in both. The 3D scenes use [three.js](https://threejs.org) 0.182.0 (MIT licence), copied into `src/vendor/`; where 3D is not available, flat pictures are shown instead. Animation is reduced when the device asks for less motion.
+
 ## For parents and teachers
 
 - **Play together:** turn on "Play together with a grown-up". Each of you chooses in secret, then you compare and talk.
@@ -122,6 +126,8 @@ npm test
 | `src/screens.js`, `src/home.js`, `src/minigames.js` | What appears on screen |
 | `src/flow.js`, `src/game.js`, `src/store.js` | Story order, rewards and saved progress |
 | `src/profile.js`, `src/profile-screen.js` | The player’s name and look |
+| `src/look.js`, `src/looks.css`, `src/scenery-city.js` | The two worlds |
+| `src/three/`, `src/effects.js` | 3D scenes and celebrations |
 | `src/narrator.js`, `src/player.js` | Speech and story playback |
 | `src/i18n.js` | Interface text in both languages |
 | `sw.js` | Offline support |

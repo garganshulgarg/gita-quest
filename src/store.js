@@ -1,10 +1,12 @@
 // Progress and the player’s name live only in this browser.
+import { lookOf } from './look.js';
+
 const KEY = 'gita-quest';
 
 const defaults = () => ({
   lang: 'en', sound: true, together: false,
   tried: {}, done: [], pending: [], missions: [], catchBest: 0,
-  name: '', nameHi: '', hero: true, shirt: '',
+  name: '', nameHi: '', hero: true, shirt: '', look: 'blocks',
 });
 
 export function createStore(storage) {
@@ -23,6 +25,7 @@ export function createStore(storage) {
     data = defaults();
   }
   if (data.lang !== 'hi') data.lang = 'en';
+  data.look = lookOf(data.look);
 
   function save() {
     try {
