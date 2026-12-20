@@ -7,6 +7,7 @@ import { createNarrator, pickVoice, voiceParts, VOICES } from '../src/narrator.j
 import { earnedBlocks, createRound, BLUEPRINT } from '../src/game.js';
 import { EPISODES } from '../src/episodes/index.js';
 import { cleanName, personalise, MAX_NAME } from '../src/profile.js';
+import { AVATAR, cleanAvatar, randomAvatar } from '../src/avatar.js';
 
 const run = (flow, ...events) => events.reduce(advance, flow);
 
@@ -85,6 +86,20 @@ test('the chosen world is remembered, and unknown ones fall back to blocks', () 
   createStore(storage).set({ look: 'city' });
   assert.equal(createStore(storage).data.look, 'city');
   assert.equal(createStore(memory('{"look":"space"}')).data.look, 'blocks');
+});
+
+test('a character keeps only choices that exist, and is remembered', () => {
+  const made = cleanAvatar({ hair: 'spiky', top: 'armour', extra: null });
+  assert.equal(made.hair, 'spiky');
+  assert.equal(made.top, AVATAR.top[0]);
+  assert.equal(made.extra, AVATAR.extra[0]);
+  for (const value of [0, 0.999]) {
+    const random = randomAvatar(() => value);
+    assert.deepEqual(cleanAvatar(random), random);
+  }
+  const storage = memory();
+  createStore(storage).set({ avatar: made });
+  assert.deepEqual(createStore(storage).data.avatar, made);
 });
 
 test('a catching round counts ten throws and no more', () => {

@@ -54,8 +54,10 @@ export function profileScreen(ctx) {
         const name = typedName();
         if (name) ctx.speak(fill('greeting', lang, name), true);
       }, 'quiet'),
-      el('p', {}, say('shirtLabel', lang)),
-      swatches,
+      // In Sunset City the clothes are chosen in the character maker instead.
+      ...(ctx.store.data.look === 'city'
+        ? [button(`🧢 ${say('avatarMake', lang)}`, ctx.openAvatar, 'secondary')]
+        : [el('p', {}, say('shirtLabel', lang)), swatches]),
       el('label', { class: 'switch' },
         el('input', { type: 'checkbox', checked: draft.hero, onchange: (e) => { draft.hero = e.target.checked; } }),
         el('span', {}, say('heroLabel', lang))),

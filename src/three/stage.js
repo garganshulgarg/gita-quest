@@ -1,8 +1,10 @@
 // Runs one small three.js scene inside a box on the page. If three.js or WebGL
 // is not available, whatever the box already shows simply stays.
+import { canDraw3d } from './support.js';
+
 const renderers = new Map(); // one per slot, reused so phones do not run out of 3D contexts
 
-function release(scene) {
+export function release(scene) {
   scene.traverse((node) => {
     node.geometry?.dispose();
     for (const material of [node.material].flat()) {
@@ -13,9 +15,10 @@ function release(scene) {
 }
 
 // `build(THREE)` returns { scene, camera, resize, frame, drag, tap }.
-export function mount(box, slot, build) {
+export function mount(box, slot, build, { shadows = false } = {}) {
   let stopped = false;
   let cleanup = () => {};
+  if (!canDraw3d()) return () => {};
 
   import('../vendor/three.module.min.js').then((THREE) => {
     if (stopped) return;
@@ -23,6 +26,7 @@ export function mount(box, slot, build) {
     if (!renderer) {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.shadowMap.enabled = shadows;
       renderers.set(slot, renderer);
     }
     const view = build(THREE);
@@ -44,6 +48,7 @@ export function mount(box, slot, build) {
       draw();
     };
     const refresh = () => { if (still) { view.frame(time, 0); draw(); } };
+    view.refresh = refresh;
 
     const sizes = new ResizeObserver(() => {
       const { clientWidth: width, clientHeight: height } = box;
@@ -90,7 +95,7 @@ export function mount(box, slot, build) {
       seen.disconnect();
       release(view.scene);
     };
-  }).catch(() => { /* the flat picture stays */ });
+  }).catch((error) => console.warn('3D is unavailable, showing flat pictures.', error));
 
   return () => { stopped = true; cleanup(); };
 }

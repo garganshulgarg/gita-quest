@@ -78,7 +78,7 @@ The name stays on that device and is not part of this project, so enter it once 
 
 ## Two worlds
 
-The child can switch between **Block World** and **Sunset City**, an original open-world-style city with neon skylines, palm trees and a car to steer. The stories are the same in both. The 3D scenes use [three.js](https://threejs.org) 0.182.0 (MIT licence), copied into `src/vendor/`; where 3D is not available, flat pictures are shown instead. Animation is reduced when the device asks for less motion.
+The child can switch between **Block World** and **Sunset City**, an original open-world-style city with neon skylines, palm trees and a car to steer. The stories are the same in both. In Sunset City they play as 3D scenes with original game-style characters, and the child can design their own hero with **Make your character**. The 3D scenes use [three.js](https://threejs.org) 0.182.0 (MIT licence), copied into `src/vendor/`; where 3D is not available, flat pictures are shown instead. Animation is reduced when the device asks for less motion.
 
 ## For parents and teachers
 

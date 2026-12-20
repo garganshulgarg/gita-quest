@@ -1,5 +1,7 @@
 // Block World header: a floating island with Sakha's peacock feather.
 // Drag to spin it; tap to send a wave through the blocks.
+import { featherSprite } from './sakha.js';
+
 export const island = (THREE) => {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 2, 1, 100);
@@ -36,16 +38,8 @@ export const island = (THREE) => {
   }
   [[-1, 0.8, 1], [1, 0.8, 0.8], [0.4, 0.8, -1.6]].forEach(([x, y, z]) => block('#ffb627', x, y, z, land, 0.45));
 
-  const feather = new THREE.Group();
-  const rings = [[0.36, '#23306e'], [0.58, '#1c8fb8'], [0.8, '#e8b53a'], [1.05, '#1f9d6b']];
-  for (let row = -6; row <= 5; row += 1) {
-    for (let col = -5; col <= 4; col += 1) {
-      const distance = Math.hypot((col + 0.5) / 4.5, (row + 0.5) / 5.75);
-      const ring = rings.find(([limit]) => distance <= limit);
-      if (ring) block(ring[1], (col + 0.5) * 0.26, -(row + 0.5) * 0.26, 0, feather, 0.26);
-    }
-  }
-  feather.position.set(1.8, 3.2, 0);
+  const feather = featherSprite(THREE, 5);
+  feather.position.set(1.8, 3, 0);
   land.add(feather);
 
   const floaters = Array.from({ length: 16 }, (_, i) => block(['#ffffff', '#ffcf33', '#8fd8ff', '#ff7eb6'][i % 4], 0, 0, 0, scene, 0.3));

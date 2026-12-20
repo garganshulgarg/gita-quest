@@ -1,6 +1,6 @@
 // Offline support: always try the network first so updates arrive,
 // and use the saved copy when there is no connection.
-const CACHE = 'gita-quest-v6';
+const CACHE = 'gita-quest-v7';
 const FILES = [
   './',
   './index.html',
@@ -11,6 +11,21 @@ const FILES = [
   './src/looks.css',
   './src/look.js',
   './src/effects.js',
+  './src/feather.js',
+  './src/feather-icon.js',
+  './src/avatar.js',
+  './src/avatar-screen.js',
+  './src/scene3d.js',
+  './src/three/support.js',
+  './src/three/face.js',
+  './src/three/person.js',
+  './src/three/cast.js',
+  './src/three/kit.js',
+  './src/three/sets.js',
+  './src/three/props.js',
+  './src/three/story.js',
+  './src/three/sakha.js',
+  './src/three/snapshot.js',
   './src/scenery-city.js',
   './src/three/stage.js',
   './src/three/house.js',

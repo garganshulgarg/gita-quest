@@ -7,6 +7,8 @@ import { BLUEPRINT, earnedBlocks } from './game.js';
 import { THEMES } from './episodes/index.js';
 import { LOOKS, LOOK_ICONS } from './look.js';
 import { celebrate } from './effects.js';
+import { feather } from './feather-icon.js';
+import { canDraw3d } from './three/support.js';
 import { mount } from './three/stage.js';
 import { house } from './three/house.js';
 import { cityDrive } from './three/city.js';
@@ -30,9 +32,10 @@ function live(ctx, box, slot, build) {
 function heroCard(ctx) {
   const { lang, look } = ctx.store.data;
   const city = look === 'city';
-  const box = el('div', { class: 'hero', 'aria-hidden': 'true' }, city ? '🚗' : '🪶');
-  return [live(ctx, box, 'hero', city ? cityDrive : island),
-    el('p', { class: 'hint' }, say(city ? 'heroHintCity' : 'heroHintBlocks', lang))];
+  const box = el('div', { class: 'hero', 'aria-hidden': 'true' }, city ? '🚗' : feather('big-feather'));
+  return [live(ctx, box, 'hero', city ? cityDrive(ctx.store.data.avatar) : island),
+    el('p', { class: 'hint' }, say(canDraw3d() ? (city ? 'heroHintCity' : 'heroHintBlocks') : 'threeOff', lang)),
+    city ? button(`🧢 ${say('avatarMake', lang)}`, ctx.openAvatar) : null];
 }
 
 function lookPicker(ctx) {

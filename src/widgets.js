@@ -1,14 +1,9 @@
 // Small page pieces shared by several screens.
 import { el } from './dom.js';
-import { createScene } from './scene.js';
 import { say } from './i18n.js';
 import { METERS } from './game.js';
 
-export const picture = (data) => {
-  const scene = createScene();
-  scene.show(data);
-  return scene.element;
-};
+export { picture } from './scene3d.js';
 
 export const card = (...children) => el('section', { class: 'card' }, ...children);
 

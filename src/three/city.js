@@ -4,7 +4,10 @@ const LANES = [-2.2, 0, 2.2];
 const FAR = -70;
 const NEAR = 10;
 
-export const cityDrive = (THREE) => {
+import { buildPerson } from './person.js';
+import { styleFor } from './cast.js';
+
+export const cityDrive = (avatar) => (THREE) => {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog('#7a2f7d', 25, 70);
   const camera = new THREE.PerspectiveCamera(55, 2, 0.5, 200);
@@ -75,7 +78,14 @@ export const cityDrive = (THREE) => {
   const car = new THREE.Group();
   cuboid(1.5, 0.45, 2.7, paint('#ff3d7f'), 0, 0.55, 0, car);
   cuboid(1.3, 0.4, 1.2, paint('#bfe9ff'), 0, 0.95, 0.15, car);
-  cuboid(1.34, 0.1, 1.0, paint('#ff3d7f'), 0, 1.2, 0.25, car);
+  // His character rides in the open car.
+  const driver = buildPerson(THREE, styleFor('aarav', avatar));
+  driver.setPose('sit');
+  driver.setMood('happy');
+  driver.group.position.set(0, 0.42, 0.45);
+  driver.group.rotation.y = Math.PI;
+  driver.group.scale.setScalar(0.72);
+  car.add(driver.group);
   cuboid(1.5, 0.12, 0.12, glow('#ffd23f'), 0, 0.55, 1.37, car);
   const wheels = [-0.82, 0.82].flatMap((x) => [-0.85, 0.85].map(
     (z) => cuboid(0.25, 0.55, 0.55, paint('#120d26'), x, 0.3, z, car)));
@@ -113,6 +123,8 @@ export const cityDrive = (THREE) => {
       hop += dt;
       car.position.y = hop < 0.5 ? Math.sin((hop / 0.5) * Math.PI) * 0.8 : Math.sin(time * 18) * 0.012;
       for (const wheel of wheels) wheel.rotation.x -= step * 2;
+      driver.frame(time, dt);
+      driver.group.rotation.y = Math.PI - shift * 6;
       for (const star of stars) {
         star.position.z += step;
         star.rotation.y += dt * 3;

@@ -1,5 +1,5 @@
 import { el, button } from './dom.js';
-import { createScene } from './scene.js';
+import { storyScene } from './scene3d.js';
 import { createPlayer } from './player.js';
 import { wait, voiceParts } from './narrator.js';
 import { say } from './i18n.js';
@@ -8,11 +8,13 @@ import { worldCard, titled } from './home.js';
 import { breatheScreen, catchScreen } from './minigames.js';
 import { EPISODES } from './episodes/index.js';
 import { celebrate } from './effects.js';
+import { feather } from './feather-icon.js';
 
 // A video-like screen for the setup, a chosen path, or Sakha's words.
 export function watchScreen(ctx, beats) {
   const { lang } = ctx.store.data;
-  const scene = createScene();
+  const scene = storyScene(ctx);
+  let line = 0;
   const caption = el('p', { class: 'caption', 'aria-live': 'polite' });
   const progress = el('div', { class: 'dots' }, beats.map(() => el('span')));
   const pauseButton = button('⏸', () => player.togglePause(), 'round', { 'aria-label': say('pause', lang) });
@@ -20,7 +22,15 @@ export function watchScreen(ctx, beats) {
     beats,
     startIndex: ctx.beatIndex,
     wait,
-    narrate: (b) => ctx.speak(voiceParts(b.line[lang], b.speaker)),
+    narrate: (b) => {
+      const task = ctx.speak(voiceParts(b.line[lang], b.speaker));
+      // Mouths move while the line is being read.
+      line += 1;
+      const mine = line;
+      scene.talk(b.speaker);
+      task.done.then(() => { if (mine === line) scene.talk(null); });
+      return task;
+    },
     onBeat: (b, i) => {
       ctx.beatIndex = i;
       scene.show(b.scene);
@@ -147,7 +157,7 @@ export const SCREENS = {
       card(el('p', { class: 'meta' }, say('afterPath', lang)), meters(choice.effects, lang)),
       choice.game ? button(`🏏 ${say('playCatch', lang)}`, () => ctx.send({ type: 'game' }), 'secondary') : null,
       button(`↺ ${say('another', lang)}`, () => ctx.send({ type: 'retry' }), 'secondary'),
-      button(`🪶 ${say('hearSakha', lang)}`, () => ctx.send({ type: 'next' }))];
+      button([feather(), say('hearSakha', lang)], () => ctx.send({ type: 'next' }), 'primary with-feather')];
   },
 
   verse(ctx, episode) {

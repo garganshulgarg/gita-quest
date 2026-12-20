@@ -22,6 +22,31 @@
 [data-look="city"] .world-box.live { background: linear-gradient(#1a0b3b, #7a2f7d); }
 .three { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 
+/* Peacock feather */
+.feather { display: block; height: 1em; width: 0.625em; }
+.logo { display: flex; font-size: 2.6rem; }
+.big-feather { font-size: 9rem; }
+.with-feather { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.with-feather > span { display: flex; font-size: 2rem; }
+
+/* 3D story pictures and the character maker */
+.shot { width: min(100%, 83vh); margin: 0 auto; }
+.shot .scene { width: 100%; }
+.stage3d.live { aspect-ratio: 8 / 5; border-radius: 12px; overflow: hidden; }
+.hero.tall { height: clamp(260px, 46vh, 380px); }
+.hero .hint { margin: 0; padding: 16px; font-size: 1rem; color: #17132b; }
+[data-look="city"] .hero .hint { color: #fff2fb; }
+.choice-row h3 { margin: 6px 0; font-size: 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { flex: 1 1 28%; min-height: 48px; padding: 8px; font-size: 0.95rem; }
+.pick[aria-pressed="true"] { background: var(--main); color: var(--main-ink); }
+.swatches .swatch { min-height: 48px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .stage .shot { width: min(100%, 112vh); }
+  .screen.avatar { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .screen.avatar > .hero { position: sticky; top: 8px; grid-row: span 4; }
+}
+
 /* World picker */
 .looks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .look { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; font-size: 1rem; }
