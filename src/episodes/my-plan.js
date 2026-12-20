@@ -1,0 +1,121 @@
+import { t, aarav, maa, sakha, home, garden, beat, wise, feeling, AFTER_FEELING } from './kit.js';
+
+export default {
+  id: 'my-plan',
+  theme: 'routine',
+  emoji: '🗓️',
+  title: t('My Afternoon, My Plan', 'मेरी दोपहर, मेरी योजना'),
+  summary: t('Play first or study first? Aarav gets to help decide.',
+    'पहले खेल या पहले पढ़ाई? आज आरव भी तय करेगा।'),
+  power: { emoji: '⚖️', name: t('Balance', 'संतुलन') },
+  cover: home([aarav(150, 'happy'), maa(300, 'happy', 'offer', true)], 'books'),
+
+  setup: [
+    beat('Every afternoon feels like a tug-of-war. Aarav wants to play. Maa wants him to study.',
+      'हर दोपहर रस्साकशी जैसी लगती है। आरव खेलना चाहता है, और माँ चाहती हैं कि वह पढ़े।',
+      home([aarav(150, 'angry'), maa(300, 'sad', 'stand', true)], 'books')),
+    beat('Today Maa says, “Let us make the plan together. What do you think, Aarav?”',
+      'आज माँ ने कहा, “चलो, योजना साथ मिलकर बनाते हैं। तुम्हें क्या लगता है, आरव?”',
+      home([aarav(150, 'surprised'), maa(300, 'happy', 'offer', true)], 'books'), 'maa'),
+    beat('Aarav has food to eat, work to do, games to play and sleep to get. What goes where?',
+      'आरव को खाना भी है, काम भी करना है, खेलना भी है और सोना भी है। पहले क्या, बाद में क्या?',
+      home([aarav(150, 'calm'), maa(300, 'calm', 'stand', true)], 'books')),
+  ],
+
+  feel: {
+    question: t('What do you think Aarav is feeling?', 'तुम्हें क्या लगता है, आरव को कैसा महसूस हो रहा है?'),
+    options: [
+      feeling('glad', '😊', t('Glad to be asked', 'पूछे जाने की खुशी'),
+        t('Yes. It feels good when someone asks what you think.',
+          'हाँ। जब कोई हमारी राय पूछता है, तो अच्छा लगता है।')),
+      feeling('confused', '🤔', t('Unsure', 'उलझन'),
+        t('Yes. There is a lot to fit in, and choosing is not easy.',
+          'हाँ। करने को बहुत कुछ है, और चुनना आसान नहीं।')),
+      feeling('worried', '😟', t('Worried', 'चिंता'),
+        t('Yes. He may be afraid that there will be no time left to play.',
+          'हाँ। शायद उसे डर है कि खेलने का समय ही नहीं बचेगा।')),
+    ],
+    after: AFTER_FEELING,
+  },
+
+  question: t('What plan should Aarav choose?', 'आरव को कौन-सी योजना चुननी चाहिए?'),
+  choices: [
+    {
+      id: 'play-all', emoji: '🪁',
+      label: t('Play all afternoon and study at the very end', 'पूरी दोपहर खेले और आखिर में पढ़े'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav plays and plays. It is wonderful fun.',
+          'आरव खूब खेला। बड़ा मज़ा आया।',
+          garden([aarav(200, 'laugh', 'cheer')], 'kite-flying')),
+        beat('At night the books are still closed, and his eyes are closing.',
+          'रात हो गई, किताबें अब भी बंद थीं और आँखें नींद से झुक रही थीं।',
+          home([aarav(170, 'sleepy', 'sit'), maa(320, 'sad', 'stand', true)], 'books', 'night')),
+        beat('He sleeps late. Waking up for school is very hard.',
+          'वह देर से सोया। सुबह स्कूल के लिए उठना बहुत मुश्किल हुआ।',
+          home([aarav(130, 'sad', 'sit')], 'bed')),
+      ],
+      reflect: t('What did all that play leave for the night?', 'सारा दिन खेलने के बाद रात के लिए क्या बचा?'),
+    },
+    {
+      id: 'study-all', emoji: '📚',
+      label: t('Do all the study at once, with no break', 'बिना रुके सारी पढ़ाई एक साथ करे'),
+      effects: { calm: 1, friends: 2, grow: 2 },
+      beats: [
+        beat('Aarav says, “I will finish everything without getting up.”',
+          'आरव बोला, “मैं उठे बिना सब कुछ खत्म कर दूँगा।”',
+          home([aarav(170, 'calm', 'sit'), maa(320, 'happy', 'stand', true)], 'books'), 'aarav'),
+        beat('After a while the words start to swim, and he makes many mistakes.',
+          'कुछ देर बाद अक्षर घूमने लगे और बहुत गलतियाँ होने लगीं।',
+          home([aarav(170, 'sad', 'slump')], 'books', 'evening')),
+        beat('He feels too tired and cross to enjoy any play afterwards.',
+          'वह इतना थक और चिढ़ गया कि बाद में खेलने का मन भी नहीं रहा।',
+          home([aarav(170, 'angry', 'slump'), maa(320, 'sad', 'stand', true)], 'books', 'evening')),
+      ],
+      reflect: t('What does a tired mind need?', 'थके हुए मन को क्या चाहिए?'),
+    },
+    {
+      id: 'balance', emoji: '⚖️',
+      label: t('Give rest, study, play and sleep each a turn', 'आराम, पढ़ाई, खेल और नींद, सबकी बारी रखे'),
+      effects: { calm: 3, friends: 3, grow: 3 },
+      beats: [
+        beat('Aarav says, “A short nap, then water, then some study, then play!”',
+          'आरव बोला, “थोड़ी-सी नींद, फिर पानी, फिर थोड़ी पढ़ाई, फिर खेल!”',
+          home([aarav(150, 'happy'), maa(300, 'happy', 'offer', true)], 'books'), 'aarav'),
+        beat('He studies a little, takes a short break, and studies a little more.',
+          'उसने थोड़ा पढ़ा, थोड़ा सुस्ताया, और फिर थोड़ा और पढ़ा।',
+          home([aarav(170, 'calm', 'sit'), maa(320, 'calm', 'stand', true)], 'books')),
+        beat('There is still time to fly his kite, and to go to bed on time.',
+          'पतंग उड़ाने का समय भी बच गया, और समय पर सोने का भी।',
+          garden([aarav(150, 'happy', 'cheer'), maa(300, 'happy', 'stand', true)], 'kite-flying', 'evening')),
+      ],
+      reflect: t('Why was it easier to follow a plan he helped to make?',
+        'अपनी बनाई योजना पर चलना आसान क्यों लगा?'),
+    },
+  ],
+
+  wisdom: [
+    wise('Your body and mind need food, rest, work and play. Each one needs its turn.',
+      'तुम्हारे शरीर और मन को खाना, आराम, काम और खेल, सब चाहिए। हर एक की अपनी बारी है।',
+      [sakha(200)]),
+    wise('Krishna told Arjuna: balance in eating, playing, working, sleeping and waking takes away much sorrow.',
+      'कृष्ण ने अर्जुन से कहा था: खाने, खेलने, काम करने, सोने और जागने में संतुलन बहुत-से दुख दूर करता है।',
+      [sakha(130), aarav(280, 'happy', 'stand', true)]),
+    wise('A short nap and a good night’s sleep can make waking up much easier.',
+      'दोपहर की छोटी नींद और रात की पूरी नींद से उठना काफ़ी आसान हो सकता है।',
+      [sakha(130), aarav(280, 'calm', 'stand', true)]),
+  ],
+
+  verse: {
+    ref: '6.17',
+    sanskrit: 'युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु।\nयुक्तस्वप्नावबोधस्य योगो भवति दुःखहा॥',
+    meaning: t(
+      'When eating and play, effort at work, and sleeping and waking are all balanced, yoga takes away sorrow.',
+      'जिसका खाना-पीना और घूमना-खेलना, काम में मेहनत, और सोना-जागना संतुलित हो, उसके लिए योग दुख दूर करने वाला होता है।'),
+  },
+
+  talk: t('Plan tomorrow afternoon together. Which part would each of you like to decide?',
+    'कल की दोपहर की योजना साथ बनाओ। तुम दोनों कौन-सा हिस्सा खुद तय करना चाहोगे?'),
+  mission: t('With a grown-up, draw your after-school plan in four pictures, and try it for one day.',
+    'किसी बड़े के साथ स्कूल के बाद की योजना चार चित्रों में बनाओ, और एक दिन उसे आज़माओ।'),
+};

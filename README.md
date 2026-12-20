@@ -42,6 +42,9 @@ We want a child to:
 
 | Topic | Story | Situation | Idea | Verse |
 |---|---|---|---|---|
+| ⏰ After School | 😴 The Grumpy Wake-Up | Waking up cross after an afternoon nap | Uncomfortable feelings come and go | 2.14 |
+| | 📚 Just Two Sums | Study time, and the work looks huge | What is hard at first can be sweet later | 18.37 |
+| | 🗓️ My Afternoon, My Plan | Play first or study first? | Balance in play, work and sleep | 6.17 |
 | 💭 My Feelings | 🏏 The Last Over | A dropped catch and a teammate's laugh | Effort is in our hands; results are not fully so | 2.47 |
 | | 📱 Five More Minutes | Time to stop a tablet game | How wanting turns into anger | 2.62–63 |
 | | 🧮 I Can't Do It! | A tricky maths sum | The mind can be a friend or an enemy | 6.5 |
@@ -65,7 +68,7 @@ The stories also teach children that being respectful or peaceful never means st
 7. Read and listen to the verse.
 8. Take on a real-life mission.
 
-Along the way there is a quest map, nine powers to collect, a 72-block wisdom house to build and a catch practice game.
+Along the way there is a quest map, 12 powers to collect, a 96-block wisdom house to build and a catch practice game.
 
 ## Make it yours
 

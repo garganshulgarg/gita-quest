@@ -1,0 +1,120 @@
+import { t, aarav, maa, sakha, home, beat, wise, feeling, AFTER_FEELING } from './kit.js';
+
+export default {
+  id: 'first-page',
+  theme: 'routine',
+  emoji: '📚',
+  title: t('Just Two Sums', 'बस दो सवाल'),
+  summary: t('It is study time, and the pile of work looks huge.',
+    'पढ़ने का समय है, और काम का ढेर बहुत बड़ा लग रहा है।'),
+  power: { emoji: '🚀', name: t('A Brave Start', 'हिम्मत भरी शुरुआत') },
+  cover: home([aarav(170, 'sad', 'sit'), maa(320, 'calm', 'offer', true)], 'books'),
+
+  setup: [
+    beat('Aarav sits at his study table. There is maths, reading and writing to do.',
+      'आरव पढ़ाई की मेज़ पर बैठा है। गणित, पढ़ना और लिखना, सब करना है।',
+      home([aarav(170, 'sad', 'sit')], 'books')),
+    beat('Maa says, “Let us begin, Aarav.”',
+      'माँ ने कहा, “चलो आरव, शुरू करते हैं।”',
+      home([aarav(170, 'sad', 'sit'), maa(320, 'calm', 'stand', true)], 'books'), 'maa'),
+    beat('Aarav thinks, “It is too much! I want to play.” His tummy feels tight.',
+      'आरव ने सोचा, “यह तो बहुत ज़्यादा है! मुझे खेलना है।” उसका मन भारी हो गया।',
+      home([aarav(170, 'angry', 'slump'), maa(320, 'calm', 'stand', true)], 'books', 'evening'), 'aarav'),
+  ],
+
+  feel: {
+    question: t('What do you think Aarav is feeling?', 'तुम्हें क्या लगता है, आरव को कैसा महसूस हो रहा है?'),
+    options: [
+      feeling('bored', '😒', t('Bored', 'ऊब'),
+        t('Yes. Play looks much more fun than the books just now.',
+          'हाँ। अभी किताबों से ज़्यादा मज़ा खेल में दिख रहा है।')),
+      feeling('worried', '😟', t('Worried', 'चिंता'),
+        t('Yes. When all the work is seen together, it can feel too big.',
+          'हाँ। सारा काम एक साथ देखो तो वह बहुत बड़ा लगता है।')),
+      feeling('angry', '😠', t('Angry', 'गुस्सा'),
+        t('Yes. He wants to play, and being asked to study makes him cross.',
+          'हाँ। वह खेलना चाहता है, इसलिए पढ़ने की बात पर गुस्सा आ रहा है।')),
+    ],
+    after: AFTER_FEELING,
+  },
+
+  question: t('How can Aarav begin?', 'आरव शुरुआत कैसे करे?'),
+  choices: [
+    {
+      id: 'refuse', emoji: '😭',
+      label: t('Cry and say “I will not study!”', 'रोए और कहे “मैं नहीं पढ़ूँगा!”'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav cries, “I will not study!” and pushes the book away.',
+          'आरव रोते हुए बोला, “मैं नहीं पढ़ूँगा!” और किताब दूर सरका दी।',
+          home([aarav(170, 'angry', 'point'), maa(320, 'surprised', 'stand', true)], 'books', 'evening'), 'aarav'),
+        beat('Maa and Aarav argue for a long time. Both of them feel tired.',
+          'माँ और आरव की देर तक बहस हुई। दोनों थक गए।',
+          home([aarav(170, 'sad', 'slump'), maa(320, 'sad', 'stand', true)], 'books', 'evening')),
+        beat('The work has not gone anywhere. Now it must be done late at night.',
+          'काम वहीं का वहीं है। अब उसे रात में देर तक करना पड़ेगा।',
+          home([aarav(170, 'sad', 'sit')], 'books', 'night')),
+      ],
+      reflect: t('Did the work get smaller while they argued?', 'क्या बहस करते समय काम छोटा हुआ?'),
+    },
+    {
+      id: 'pretend', emoji: '✏️',
+      label: t('Open the book and only pretend to work', 'किताब खोलकर बस पढ़ने का नाटक करे'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav stares at the page and draws tiny rockets in the corner.',
+          'आरव पन्ने को घूरता रहा और कोने में छोटे-छोटे रॉकेट बनाता रहा।',
+          home([aarav(170, 'happy', 'sit')], 'books')),
+        beat('Maa looks at the empty page. “I wish you had told me it felt hard.”',
+          'माँ ने खाली पन्ना देखा। “काश तुम बताते कि यह मुश्किल लग रहा है।”',
+          home([aarav(170, 'shy', 'sit'), maa(320, 'sad', 'stand', true)], 'books', 'evening'), 'maa'),
+        beat('Play time passes while the same page is still open.',
+          'खेलने का समय निकल गया और वही पन्ना खुला रहा।',
+          home([aarav(170, 'sad', 'slump')], 'books', 'night')),
+      ],
+      reflect: t('Did pretending give him more time to play, or less?', 'नाटक करने से खेलने का समय बढ़ा या घटा?'),
+    },
+    {
+      id: 'small', emoji: '🐢',
+      label: t('Say “First I will do just two sums.”', 'कहे “पहले मैं बस दो सवाल करूँगा।”'),
+      effects: { calm: 3, friends: 3, grow: 3 },
+      beats: [
+        beat('Aarav takes a breath. “First I will do just two sums. Will you sit with me?”',
+          'आरव ने साँस ली। “पहले मैं बस दो सवाल करूँगा। आप मेरे पास बैठेंगी?”',
+          home([aarav(170, 'calm', 'sit'), maa(320, 'happy', 'stand', true)], 'books'), 'aarav'),
+        beat('The first sum feels slow. The second one feels a little easier.',
+          'पहला सवाल धीरे-धीरे हुआ। दूसरा थोड़ा आसान लगा।',
+          home([aarav(170, 'calm', 'sit'), maa(285, 'calm', 'offer', true)], 'books')),
+        beat('“I did it!” Now the next two do not look so scary.',
+          '“हो गया!” अब अगले दो सवाल इतने डरावने नहीं लगते।',
+          home([aarav(170, 'happy', 'cheer'), maa(300, 'happy', 'stand', true)], 'books', 'evening'), 'aarav'),
+      ],
+      reflect: t('What changed after the first small step?', 'पहले छोटे कदम के बाद क्या बदला?'),
+    },
+  ],
+
+  wisdom: [
+    wise('Often the hardest part of studying is the first few minutes.',
+      'अक्सर पढ़ाई का सबसे कठिन हिस्सा शुरू के कुछ मिनट होते हैं।',
+      [sakha(200)]),
+    wise('Krishna told Arjuna: some good joys taste bitter at the start, and sweet like nectar at the end.',
+      'कृष्ण ने अर्जुन से कहा था: कुछ अच्छी खुशियाँ शुरू में कड़वी लगती हैं, और अंत में अमृत जैसी मीठी।',
+      [sakha(130), aarav(280, 'sad', 'stand', true)]),
+    wise('So make the start small. Do two sums or five lines, and then see how you feel.',
+      'इसलिए शुरुआत छोटी रखो। दो सवाल या पाँच पंक्तियाँ करो, फिर देखो कैसा लगता है।',
+      [sakha(130), aarav(280, 'happy', 'cheer', true)]),
+  ],
+
+  verse: {
+    ref: '18.37',
+    sanskrit: 'यत्तदग्रे विषमिव परिणामेऽमृतोपमम्।\nतत्सुखं सात्त्विकं प्रोक्तमात्मबुद्धिप्रसादजम्॥',
+    meaning: t(
+      'Some happiness feels like poison at the start but like nectar in the end. It comes from a clear and peaceful mind, and it is the good kind of happiness.',
+      'जो सुख शुरू में विष जैसा लगे पर अंत में अमृत जैसा हो, और साफ़ व शांत मन से पैदा हो, वही अच्छा (सात्त्विक) सुख है।'),
+  },
+
+  talk: t('Tell each other about something that was hard to start but felt good to finish.',
+    'एक-दूसरे को ऐसी कोई बात बताओ जिसे शुरू करना कठिन था पर पूरा करके अच्छा लगा।'),
+  mission: t('At study time today, choose one tiny part, like two sums or five lines, and finish that first.',
+    'आज पढ़ते समय एक छोटा-सा हिस्सा चुनो, जैसे दो सवाल या पाँच पंक्तियाँ, और पहले वही पूरा करो।'),
+};

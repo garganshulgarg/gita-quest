@@ -50,6 +50,7 @@ const steam = [[-34, -118], [-42, -128], [28, -118], [36, -128]]
 const FACES = {
   happy: eyes + smile,
   calm: shut + smile,
+  sleepy: shut + box(-4, -79, 8, 7, INK),
   sad: eyes + limb('M-15 -96 L-5 -100 M15 -96 L5 -100', 3, INK) + frown +
     box(10, -84, 5, 8, '#7cc9f5', 'class="tear"'),
   angry: eyes + limb('M-15 -101 L-4 -95 M15 -101 L4 -95', 4, INK) + frown + `<g class="steam">${steam}</g>`,

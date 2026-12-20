@@ -34,6 +34,7 @@ export const STRINGS = {
     'नाम केवल इसी डिवाइस पर सहेजा जाता है। ऐप इसे कहीं अपलोड नहीं करता, पर कुछ डिवाइस पढ़कर सुनाने के लिए ऑनलाइन सेवा लेते हैं।'),
   mapTitle: t('Quest map', 'खोज का नक्शा'),
   themes: t('Choose a topic', 'विषय चुनो'),
+  theme_routine: t('After School', 'स्कूल के बाद'),
   theme_self: t('My Feelings', 'मेरी भावनाएँ'),
   theme_friends: t('Friends and Peer Pressure', 'दोस्त और साथियों का दबाव'),
   theme_conflict: t('Fights and Disagreements', 'झगड़े और असहमति'),

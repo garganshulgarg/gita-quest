@@ -1,6 +1,6 @@
 // Offline support: always try the network first so updates arrive,
 // and use the saved copy when there is no connection.
-const CACHE = 'gita-quest-v4';
+const CACHE = 'gita-quest-v5';
 const FILES = [
   './',
   './index.html',
@@ -27,6 +27,9 @@ const FILES = [
   './src/widgets.js',
   './src/episodes/index.js',
   './src/episodes/kit.js',
+  './src/episodes/grumpy-wake.js',
+  './src/episodes/first-page.js',
+  './src/episodes/my-plan.js',
   './src/episodes/last-over.js',
   './src/episodes/five-minutes.js',
   './src/episodes/new-classmate.js',

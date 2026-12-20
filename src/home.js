@@ -6,7 +6,7 @@ import { worldArt } from './scenery.js';
 import { BLUEPRINT, earnedBlocks } from './game.js';
 import { THEMES } from './episodes/index.js';
 
-const THEME_ICONS = { self: '💭', friends: '🧑‍🤝‍🧑', conflict: '🤝', family: '🏡' };
+const THEME_ICONS = { routine: '⏰', self: '💭', friends: '🧑‍🤝‍🧑', conflict: '🤝', family: '🏡' };
 
 // A heading that uses the child's name once one has been added.
 export function titled(ctx, plain, named) {

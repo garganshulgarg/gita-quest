@@ -1,0 +1,123 @@
+import { t, aarav, maa, sakha, home, beat, wise, feeling, AFTER_FEELING } from './kit.js';
+
+export default {
+  id: 'grumpy-wake',
+  theme: 'routine',
+  emoji: '😴',
+  title: t('The Grumpy Wake-Up', 'नींद से उठने का गुस्सा'),
+  summary: t('Waking up after a nap feels awful.',
+    'दोपहर की नींद से उठना बिलकुल अच्छा नहीं लग रहा।'),
+  power: { emoji: '🌤️', name: t('Patience', 'धीरज') },
+  cover: home([aarav(130, 'sleepy', 'sit'), maa(310, 'calm', 'stand', true)], 'bed', 'evening'),
+
+  setup: [
+    beat('Aarav comes home from school. He eats his lunch and falls fast asleep.',
+      'आरव स्कूल से घर आया। उसने खाना खाया और गहरी नींद सो गया।',
+      home([aarav(130, 'sleepy', 'sit')], 'bed')),
+    beat('Later, Maa says softly, “Wake up, Aarav. It is evening now.”',
+      'थोड़ी देर बाद माँ ने प्यार से कहा, “उठो आरव, शाम हो गई है।”',
+      home([aarav(130, 'sleepy', 'sit'), maa(310, 'happy', 'stand', true)], 'bed', 'evening'), 'maa'),
+    beat('His eyes feel heavy and his head feels foggy. Everything seems too loud and too bright.',
+      'उसकी आँखें भारी हैं और सिर में धुंध-सी है। हर आवाज़ तेज़ और रोशनी चुभती हुई लग रही है।',
+      home([aarav(130, 'sad', 'sit'), maa(310, 'calm', 'stand', true)], 'bed', 'evening')),
+    beat('Then Maa says, “Soon it will be study time.” A grumpy storm starts inside him.',
+      'फिर माँ ने कहा, “थोड़ी देर में पढ़ने बैठेंगे।” उसके अंदर चिड़चिड़ेपन का तूफ़ान उठने लगा।',
+      home([aarav(130, 'angry', 'sit'), maa(300, 'calm', 'stand', true)], 'bed', 'evening'), 'maa'),
+  ],
+
+  feel: {
+    question: t('What do you think Aarav is feeling?', 'तुम्हें क्या लगता है, आरव को कैसा महसूस हो रहा है?'),
+    options: [
+      feeling('grumpy', '😠', t('Grumpy', 'चिड़चिड़ा'),
+        t('Yes. Just after waking, even small things can feel very annoying.',
+          'हाँ। नींद से उठते ही छोटी बातें भी बहुत बुरी लग सकती हैं।')),
+      feeling('tired', '🥱', t('Still sleepy', 'अब भी नींद में'),
+        t('Yes. His body is up, but his mind has not fully woken yet.',
+          'हाँ। शरीर उठ गया है, पर मन अभी पूरी तरह नहीं जागा।')),
+      feeling('worried', '😟', t('Worried', 'चिंता'),
+        t('Yes. Thinking about study while still sleepy can make it seem very big.',
+          'हाँ। नींद में पढ़ाई के बारे में सोचो तो वह बहुत बड़ी लगती है।')),
+    ],
+    after: AFTER_FEELING,
+  },
+
+  question: t('What can Aarav do with this grumpy storm?', 'आरव इस चिड़चिड़े तूफ़ान का क्या करे?'),
+  choices: [
+    {
+      id: 'shout', emoji: '😤',
+      label: t('Shout “Leave me alone!” and throw the pillow', '“मुझे अकेला छोड़ दो!” चिल्लाए और तकिया फेंके'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav shouts, “Leave me alone!” and throws his pillow.',
+          'आरव चिल्लाया, “मुझे अकेला छोड़ दो!” और तकिया फेंक दिया।',
+          home([aarav(150, 'angry', 'point'), maa(310, 'surprised', 'stand', true)], null, 'evening'), 'aarav'),
+        beat('Now Maa is upset too. The quarrel goes on and on.',
+          'अब माँ भी परेशान हैं। झगड़ा लंबा खिंचता गया।',
+          home([aarav(130, 'angry', 'slump'), maa(310, 'sad', 'stand', true)], null, 'evening')),
+        beat('By the time it ends, it is dark, and there is no time left to play.',
+          'जब झगड़ा खत्म हुआ, तब तक अँधेरा हो गया था। खेलने का समय बचा ही नहीं।',
+          home([aarav(170, 'sad', 'sit')], null, 'night')),
+      ],
+      reflect: t('Did shouting make the sleepy feeling go away?', 'क्या चिल्लाने से नींद वाली चिड़चिड़ाहट चली गई?'),
+    },
+    {
+      id: 'hide', emoji: '🙈',
+      label: t('Hide in bed and pretend to sleep', 'बिस्तर में छिपकर सोने का नाटक करे'),
+      effects: { calm: 1, friends: 1, grow: 1 },
+      beats: [
+        beat('Aarav shuts his eyes tight and does not answer.',
+          'आरव ने आँखें कसकर बंद कर लीं और कोई जवाब नहीं दिया।',
+          home([aarav(130, 'calm', 'sit')], 'bed', 'evening')),
+        beat('He lies there a long time. His head feels even heavier.',
+          'वह देर तक पड़ा रहा। सिर और भी भारी लगने लगा।',
+          home([aarav(130, 'sad', 'sit'), maa(310, 'sad', 'stand', true)], 'bed', 'evening')),
+        beat('At night he cannot fall asleep, and his work is still waiting.',
+          'रात को उसे नींद नहीं आई, और काम अब भी बाकी था।',
+          home([aarav(130, 'surprised', 'sit')], 'bed', 'night')),
+      ],
+      reflect: t('What was still waiting for him after all that hiding?', 'इतना छिपने के बाद भी क्या बाकी रह गया?'),
+    },
+    {
+      id: 'tell', emoji: '💧',
+      label: t('Say “I am still sleepy. Give me a few minutes.”', 'कहे “मुझे अभी नींद है। थोड़ी देर दीजिए।”'),
+      effects: { calm: 3, friends: 3, grow: 2 },
+      beats: [
+        beat('Aarav rubs his eyes and says, “I am still sleepy. Please give me a few minutes.”',
+          'आरव ने आँखें मलते हुए कहा, “मुझे अभी नींद है। मुझे थोड़ी देर दीजिए।”',
+          home([aarav(130, 'sleepy', 'sit'), maa(310, 'calm', 'stand', true)], 'bed', 'evening'), 'aarav'),
+        beat('Maa sits near him. “Of course. Drink some water and wash your face.”',
+          'माँ उसके पास आईं। “ठीक है। थोड़ा पानी पी लो और मुँह धो लो।”',
+          home([aarav(130, 'calm', 'sit'), maa(250, 'happy', 'offer', true)], 'bed', 'evening'), 'maa'),
+        beat('He sips, stretches and splashes his face. Slowly the storm passes.',
+          'उसने पानी पिया, अंगड़ाई ली और मुँह धोया। धीरे-धीरे तूफ़ान गुज़र गया।',
+          home([aarav(170, 'happy', 'cheer'), maa(310, 'happy', 'stand', true)], null, 'evening')),
+      ],
+      reflect: t('How did telling Maa the truth help them both?', 'माँ को सच बताने से दोनों को कैसे मदद मिली?'),
+    },
+  ],
+
+  wisdom: [
+    wise('Just after a nap, your body wakes up before your mind does. Feeling grumpy then does not make you a bad child.',
+      'नींद के बाद शरीर पहले जागता है और मन बाद में। उस समय चिड़चिड़ा लगना तुम्हें बुरा बच्चा नहीं बनाता।',
+      [sakha(200)]),
+    wise('Krishna told Arjuna: comfort and discomfort are like heat and cold. They come, and they also go.',
+      'कृष्ण ने अर्जुन से कहा था: सुख और तकलीफ़ सर्दी-गर्मी जैसे हैं। वे आते हैं और चले भी जाते हैं।',
+      [sakha(130), aarav(280, 'sleepy', 'stand', true)]),
+    wise('So you need not fight the grumpy feeling. Sip water, stretch, and let it pass.',
+      'इसलिए चिड़चिड़ेपन से लड़ने की ज़रूरत नहीं। पानी पियो, अंगड़ाई लो और उसे गुज़र जाने दो।',
+      [sakha(130), aarav(280, 'calm', 'cheer', true)]),
+  ],
+
+  verse: {
+    ref: '2.14',
+    sanskrit: 'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥',
+    meaning: t(
+      'What we feel through our body brings cold and heat, comfort and discomfort. These come and go and do not last. Learn to bear them with patience, Arjuna.',
+      'शरीर से होने वाले अनुभव सर्दी-गर्मी और सुख-दुख देते हैं। वे आते-जाते रहते हैं और हमेशा नहीं रहते। हे अर्जुन, उन्हें धीरज से सहना सीखो।'),
+  },
+
+  talk: t('What helps each of you wake up feeling good? Choose one wake-up signal together.',
+    'अच्छे मूड में उठने में तुम दोनों को क्या मदद करता है? मिलकर जगाने का एक इशारा तय करो।'),
+  mission: t('When you wake from your nap, stretch like a cat, drink some water and wash your face before anything else.',
+    'दोपहर की नींद से उठकर सबसे पहले बिल्ली जैसी अंगड़ाई लो, पानी पियो और मुँह धोओ।'),
+};

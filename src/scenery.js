@@ -61,6 +61,9 @@ const kite = (x, y) => `<path d="M${x} ${y - 24} L${x + 22} ${y} L${x} ${y + 24}
   <path d="M${x} ${y - 24} V${y + 24} M${x - 22} ${y} H${x + 22}" stroke="#7a2e18" stroke-width="2" fill="none"/>`;
 
 const PROP_ART = {
+  // Drawn in front of a child sitting at x = 130, so the blanket covers the legs.
+  bed: () => box(58, 148, 12, 67, '#8a5a36') + box(70, 172, 22, 16, '#fff') +
+    box(70, 188, 126, 22, '#7aa7e8') + box(70, 188, 126, 5, '#fff') + box(190, 180, 10, 35, '#8a5a36'),
   'ball-high': () => ball('high'),
   'ball-drop': () => ball('drop'),
   'ball-ground': () => ball('ground'),
@@ -85,15 +88,15 @@ const MATERIALS = { stone: '#9aa3ad', wall: '#e8b96a', wood: '#8a5a36', glass: '
 export function worldArt(count) {
   const size = 12;
   const blocks = BLUEPRINT.map(([col, level, kind], i) => {
-    const x = 8 + col * size;
+    const x = 32 + col * size;
     const y = 118 - level * size;
     return i < count
       ? box(x, y, size, size, MATERIALS[kind], 'stroke="#00000040" stroke-width="1.5"')
       : box(x + 1, y + 1, size - 2, size - 2, 'none', 'stroke="#ffffffb0" stroke-width="1" stroke-dasharray="3 3"');
   }).join('');
   const done = count >= BLUEPRINT.length
-    ? box(78.5, 2, 3, 20, '#8a5a36') + box(81.5, 2, 20, 11, '#ff8a1f', 'class="float"')
+    ? box(102.5, 2, 3, 20, '#8a5a36') + box(105.5, 2, 20, 11, '#ff8a1f', 'class="float"')
     : '';
-  return `<svg viewBox="0 0 160 142" class="world" aria-hidden="true">${box(0, 0, 160, 142, '#6fb8f0')}
-    ${box(0, 130, 160, 12, '#52ad47')}${blocks}${done}</svg>`;
+  return `<svg viewBox="0 0 208 142" class="world" aria-hidden="true">${box(0, 0, 208, 142, '#6fb8f0')}
+    ${box(0, 130, 208, 12, '#52ad47')}${blocks}${done}</svg>`;
 }

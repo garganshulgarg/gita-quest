@@ -19,8 +19,12 @@ const levels = [
   row(5, 'gold', 'gold'),
   row(5, 'gold', 'gold'),
 ];
-export const BLUEPRINT = levels.flatMap((kinds, level) =>
+const house = levels.flatMap((kinds, level) =>
   kinds.map((kind, col) => (kind ? [col, level, kind] : null)).filter(Boolean));
+// Two side towers, listed after the house so blocks already earned stay put.
+const towers = ['stone', 'wall', 'glass', 'wall', 'wall', 'roof'].flatMap((kind, level) =>
+  [-2, -1, 12, 13].map((col) => [col, level, kind]));
+export const BLUEPRINT = [...house, ...towers];
 
 export function earnedBlocks(data, episodes) {
   return episodes.reduce((total, { id, choices }) => {
